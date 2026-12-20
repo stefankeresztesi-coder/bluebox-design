@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" id="metaDesc" content="BlueBox Letöltő — aplicație Android gratuită pentru descărcarea videoclipurilor publice ca video MP4 sau sunet MP3, cu alegerea calității. Interfață în română și maghiară, fără reclame." />
+<meta property="og:title" content="BlueBox Letöltő — descărcare gratuită video și MP3 pentru Android" />
+<meta property="og:description" content="Aplicație Android gratuită, fără reclame: lipește linkul sau trimite-l prin Partajare, alege video MP4 sau sunet MP3 și calitatea. Interfață în română și maghiară." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://stefankeresztesi-coder.github.io/bluebox-design/descarcare.html" />
+<meta property="og:image" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg?v=20261220" />
+<meta property="og:image:secure_url" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg?v=20261220" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BlueBox DESIGN — Creative Software Developing" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BlueBox Letöltő — descărcare gratuită video și MP3 pentru Android" />
+<meta name="twitter:description" content="Aplicație Android gratuită, fără reclame: video MP4 sau sunet MP3, cu alegerea calității, în română și maghiară." />
+<meta name="twitter:image" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg?v=20261220" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230f7bd6' d='M32 4 58 18v28L32 60 6 46V18z'/%3E%3Cpath fill='%23063d6e' d='M32 4 58 18 32 32 6 18z'/%3E%3C/svg%3E" />
+<title>BlueBox Letöltő — descărcare gratuită video și MP3 pentru Android</title>
+<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#05070a; --bg2:#090d13; --card:#0c1119; --card2:#101724;
+  --line:#1c2735; --line2:#27364a;
+  --text:#f4f7fb; --muted:#a7b4c4; --muted2:#7e8da0;
+  --blue:#1290e8; --blue2:#2ea3ff; --blue-deep:#0b5fa8;
+  --amber:#f5b73d; --teal:#2dd4bf; --pink:#fb7185;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Archivo","Manrope",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--blue2)}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:84px}
+
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(5,7,10,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand-name{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:.01em;white-space:nowrap}
+.brand-name span{font-weight:600;color:var(--muted)}
+nav.main{display:flex;gap:6px;margin-left:auto}
+nav.main a{
+  color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+}
+nav.main a:hover{color:var(--text);background:var(--card2)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;flex:none}
+.lang button{
+  background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.85rem;
+  padding:0 15px;min-height:40px;letter-spacing:.04em;
+}
+.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.header-call{
+  display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;
+  text-decoration:none;font-weight:800;font-size:.92rem;padding:10px 16px;border-radius:999px;min-height:42px;white-space:nowrap;
+}
+.header-call:hover{background:var(--blue2)}
+
+.hero{
+  background:radial-gradient(90% 130% at 50% -20%,rgba(18,144,232,.30),transparent 60%),#000;
+  border-bottom:1px solid var(--line);text-align:center;padding:64px 0 70px;overflow:hidden;
+}
+.eyebrow{color:var(--blue2);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,5.4vw,3.5rem);font-weight:800;max-width:20ch;margin:0 auto;text-wrap:balance}
+.hero h1 .accent{color:var(--blue2)}
+.hero .intro{max-width:66ch;margin:20px auto 0;color:var(--muted);font-size:clamp(1.02rem,2vw,1.16rem)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 26px;border-radius:999px;font-weight:800;font-size:1rem;
+  text-decoration:none;border:1px solid transparent;min-height:52px;transition:background .15s,border-color .15s,transform .15s;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue2)}
+.btn-big{padding:17px 34px;font-size:1.1rem;min-height:60px}
+.btn-big svg{width:22px;height:22px}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue2)}
+.dl-meta{margin-top:16px;color:var(--muted2);font-size:.93rem;font-weight:600}
+.trust{display:flex;gap:12px 34px;justify-content:center;flex-wrap:wrap;margin-top:34px;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.97rem}
+.trust svg{width:20px;height:20px;color:var(--blue2);flex:none}
+
+.section{padding:76px 0}
+.section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;text-wrap:balance}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+
+/* phone mockups: faithful illustration of the real app UI (dark navy,
+   blue-to-cyan accent), rebuilt in HTML/CSS — not screenshots */
+.phones{display:flex;gap:34px;justify-content:center;flex-wrap:wrap}
+.phone-wrap{width:min(300px,86vw)}
+.phone{
+  background:#0b1220;border:1px solid #263650;border-radius:34px;
+  padding:14px 14px 10px;box-shadow:0 24px 60px rgba(0,0,0,.6);
+  color:#f5f7fb;font-size:.86rem;line-height:1.45;
+}
+.phone .notch{width:96px;height:5px;border-radius:99px;background:#263650;margin:0 auto 14px}
+.app-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px}
+.app-head .cube{width:30px;height:30px;flex:none}
+.app-head b{font-family:"Archivo",sans-serif;font-size:1rem;display:block;line-height:1.2}
+.app-head small{color:#9fb0c7;font-size:.78rem}
+.app-hero{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.32rem;line-height:1.2;padding:6px 4px 4px}
+.app-sub{color:#9fb0c7;padding:0 4px 12px;font-size:.85rem}
+.app-label{color:#7dd3fc;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:12px 4px 8px}
+.link-box{
+  display:flex;align-items:center;gap:8px;background:#121d31;border:1px solid #22334f;
+  border-radius:14px;padding:7px 7px 7px 13px;color:#71839d;
+}
+.link-box svg{width:17px;height:17px;color:#7dd3fc;flex:none}
+.link-box .grow{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paste-btn{background:#1d2c46;color:#dbeafe;border-radius:10px;padding:8px 13px;font-weight:700;font-size:.82rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg .opt{
+  background:#111c2f;border:1px solid #263650;border-radius:14px;padding:13px 10px;
+  text-align:center;font-weight:700;color:#b7c5d9;
+}
+.seg .opt svg{width:22px;height:22px;display:block;margin:0 auto 6px;color:#7dd3fc}
+.seg .opt.sel{background:#12304a;border-color:#38bdf8;color:#e0f2fe}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips .q{
+  background:#111c2f;border:1px solid #263650;color:#b7c5d9;border-radius:999px;
+  padding:7px 14px;font-weight:700;font-size:.82rem;
+}
+.chips .q.sel{background:#12304a;border-color:#38bdf8;color:#e0f2fe}
+.start-btn{
+  margin-top:16px;background:linear-gradient(90deg,#2563eb,#0891b2);color:#fff;
+  border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.start-btn svg{width:19px;height:19px}
+.app-note{color:#7f91aa;font-size:.78rem;padding:12px 4px 2px}
+.progress-box{background:#121d31;border:1px solid #22334f;border-radius:14px;padding:14px}
+.progress-box b{font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress-box .meta{color:#9fb0c7;font-size:.8rem;margin-top:3px}
+.bar{height:8px;border-radius:99px;background:#1e2d47;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;width:64%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#22d3ee)}
+.recent{display:grid;gap:10px}
+.file-row{
+  display:flex;gap:11px;align-items:center;background:#121d31;border:1px solid #22334f;
+  border-radius:14px;padding:12px;
+}
+.file-row .fic{
+  width:40px;height:40px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#1e3a5f,#0e7490);color:#bae6fd;font-weight:800;font-size:.72rem;
+}
+.file-row b{font-size:.87rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.file-row small{color:#8296b0;font-size:.76rem}
+.file-row .acts{margin-left:auto;display:flex;gap:6px}
+.file-row .acts span{background:#1d2c46;color:#dbeafe;border-radius:8px;padding:6px 9px;font-size:.74rem;font-weight:700}
+.bb-card{
+  margin-top:14px;background:linear-gradient(140deg,#10233f,#0c2b3a);border:1px solid #1e4a6b;
+  border-radius:14px;padding:13px 14px;display:flex;gap:11px;align-items:center;
+}
+.bb-card .cube{width:30px;height:30px;flex:none}
+.bb-card b{font-size:.9rem;display:block;line-height:1.25}
+.bb-card small{color:#9fb0c7;font-size:.78rem}
+.tabbar{
+  display:flex;justify-content:space-around;border-top:1px solid #1c2a42;
+  margin:16px -14px 0;padding:10px 8px 6px;background:#0e1728;border-radius:0 0 24px 24px;
+}
+.tabbar span{text-align:center;color:#71839d;font-size:.72rem;font-weight:700}
+.tabbar svg{width:21px;height:21px;display:block;margin:0 auto 3px}
+.tabbar .sel{color:#7dd3fc}
+.phone-cap{color:var(--muted);font-weight:600;font-size:.94rem;text-align:center;margin-top:16px}
+.illus-note{color:var(--muted2);font-size:.88rem;text-align:center;margin-top:26px}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px}
+.feat-card .ic{
+  width:52px;height:52px;border-radius:15px;background:rgba(18,144,232,.14);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.feat-card .ic svg{width:26px;height:26px;color:var(--blue2)}
+.feat-card h3{font-size:1.12rem;font-weight:800;margin-bottom:9px}
+.feat-card p{color:var(--muted);font-size:.97rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.steps.five{grid-template-columns:repeat(5,1fr)}
+.step{position:relative;padding:30px 24px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.step .num{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:2.1rem;color:transparent;
+  -webkit-text-stroke:1.5px var(--blue);line-height:1;margin-bottom:16px;
+}
+.step h3{font-size:1.08rem;font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+.note{
+  margin-top:24px;background:rgba(18,144,232,.09);border:1px solid rgba(18,144,232,.35);
+  border-radius:14px;padding:17px 20px;font-size:.98rem;color:#cfe7fa;
+}
+.warn{
+  background:rgba(245,183,61,.08);border:1px solid rgba(245,183,61,.45);
+  border-radius:var(--radius);padding:30px 32px;display:flex;gap:20px;align-items:flex-start;
+}
+.warn svg{width:34px;height:34px;color:var(--amber);flex:none;margin-top:3px}
+.warn h2{font-size:1.35rem;font-weight:800;margin-bottom:10px}
+.warn p{color:var(--muted);max-width:78ch}
+.warn p + p{margin-top:10px}
+
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.two-col p{color:var(--muted)}
+.two-col p + p{margin-top:12px}
+.src-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+.src-box h3{font-size:1.12rem;font-weight:800;margin-bottom:10px}
+.src-box p{font-size:.96rem}
+.src-box .btn{margin-top:18px;width:100%}
+
+.contact-box{
+  background:radial-gradient(110% 160% at 90% -20%,rgba(18,144,232,.32),transparent 55%),var(--card);
+  border:1px solid var(--line2);border-radius:24px;padding:52px 40px;text-align:center;
+}
+.contact-box h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;text-wrap:balance}
+.contact-box p{color:var(--muted);max-width:56ch;margin:16px auto 0}
+.phone-big{
+  display:inline-block;margin-top:28px;font-family:"Archivo",sans-serif;font-weight:800;
+  font-size:clamp(1.7rem,5vw,2.6rem);color:#fff;text-decoration:none;letter-spacing:.01em;padding:6px 10px;
+}
+.phone-big:hover{color:var(--blue2)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted2);font-size:.92rem}
+.footer-in{display:flex;gap:16px 34px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 2px;display:inline-block}
+footer a:hover{color:var(--blue2)}
+.visitor-row{display:flex;justify-content:center;margin-top:24px}
+.visitor-counter{
+  display:inline-flex;align-items:center;gap:9px;margin:0;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;color:var(--muted);font-weight:600;font-size:.92rem;
+}
+.visitor-counter[hidden]{display:none}
+.visitor-counter svg{width:18px;height:18px;color:var(--blue2);flex:none}
+.visitor-counter strong{color:var(--text);font-family:"Archivo","Manrope",sans-serif;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+@media (max-width:1020px){
+  .steps.five{grid-template-columns:repeat(3,1fr)}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:960px){ nav.main{display:none} }
+@media (max-width:760px){
+  .section{padding:56px 0}
+  .hero{padding:44px 0 54px}
+  .steps,.steps.five{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr;gap:28px}
+  .contact-box{padding:40px 22px}
+  .header-call span{display:none}
+  .header-call{padding:10px 13px}
+  .brand-name{font-size:1rem}
+  .warn{padding:24px 20px;flex-direction:column;gap:12px}
+}
+@media (max-width:560px){
+  .feat-grid{grid-template-columns:1fr}
+  .cta-row .btn{width:100%}
+  .wrap{width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="BlueBox Design">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1290e8" d="M32 3 59 17.5v29L32 61 5 46.5v-29z"/><path fill="#0b5fa8" d="M32 3 59 17.5 32 32 5 17.5z"/><path fill="rgba(0,0,0,.35)" d="M5 17.5 32 32v29L5 46.5z"/></svg>
+      <span class="brand-name">BlueBox <span>DESIGN</span></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Menu"></nav>
+    <div class="lang" role="group" aria-label="RO / HU">
+      <button type="button" id="langRo" aria-pressed="true">RO</button>
+      <button type="button" id="langHu" aria-pressed="false">HU</button>
+    </div>
+    <a class="header-call" href="tel:+40742901804"><span>0742 901 804</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="descarca">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="intro" id="heroIntro"></p>
+      <div class="cta-row">
+        <!-- ============================================================
+             KOORDINÁTOR / COORDONATOR: a végleges APK-linket a lap
+             alján lévő szkript APK_URL változójába kell beírni
+             (egyetlen hely, mindkét letöltés gomb onnan kapja a linket).
+             Linkul final al APK-ului se scrie în variabila APK_URL
+             din scriptul de la sfârșitul paginii (un singur loc).
+             ============================================================ -->
+        <a class="btn btn-primary btn-big" id="apkBtn" href="#descarca" rel="noopener"></a>
+        <a class="btn btn-ghost btn-big" href="#instalare" id="heroCta2"></a>
+      </div>
+      <p class="dl-meta" id="dlMeta"></p>
+      <ul class="trust" id="trustList"></ul>
+    </div>
+  </div>
+
+  <section class="section" id="previzualizare">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow" id="prevEyebrow"></p>
+        <h2 id="prevTitle"></h2>
+        <p id="prevSub"></p>
+      </div>
+      <div class="phones" id="phones"></div>
+      <p class="illus-note" id="illusNote"></p>
+    </div>
+  </section>
+
+  <section class="section alt" id="functii">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow" id="featEyebrow"></p>
+        <h2 id="featTitle"></h2>
+        <p id="featSub"></p>
+      </div>
+      <div class="feat-grid" id="featGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="cum">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow" id="howEyebrow"></p>
+        <h2 id="howTitle"></h2>
+      </div>
+      <div class="steps" id="howGrid"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="instalare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" id="instEyebrow"></p>
+        <h2 id="instTitle"></h2>
+        <p id="instSub"></p>
+      </div>
+      <div class="steps five" id="instGrid"></div>
+      <p class="note" id="instNote"></p>
+      <div class="cta-row" style="justify-content:flex-start">
+        <a class="btn btn-primary" id="apkBtn2" href="#descarca" rel="noopener"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="legal">
+    <div class="wrap">
+      <div class="warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.2h.01"/></svg>
+        <div>
+          <h2 id="legalTitle"></h2>
+          <p id="legalText1"></p>
+          <p id="legalText2"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="sursa">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow" id="srcEyebrow"></p>
+        <h2 id="srcTitle" style="font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;margin-bottom:16px"></h2>
+        <p id="srcText1"></p>
+        <p id="srcText2"></p>
+      </div>
+      <div class="src-box">
+        <h3 id="srcBoxTitle"></h3>
+        <p id="srcBoxText"></p>
+        <!-- KOORDINÁTOR: a forráscsomag linkje a szkript SOURCE_URL
+             változójába kerül (egyetlen hely).
+             COORDONATOR: linkul pachetului sursă se scrie în
+             variabila SOURCE_URL din script (un singur loc). -->
+        <a class="btn btn-ghost" id="sourceBtn" href="#sursa" rel="noopener"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2 id="contactTitle"></h2>
+        <p id="contactText"></p>
+        <a class="phone-big" href="tel:+40742901804">0742 901 804</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+40742901804" id="contactCall"></a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener" id="contactFb"></a>
+          <a class="btn btn-ghost" href="index.html" id="backBtn"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© BlueBox Design — Creative Software Developing</span>
+    <span>
+      <a href="index.html" id="footPrograms"></a>
+      &nbsp;·&nbsp;
+      <a href="tel:+40742901804">0742 901 804</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener">Facebook</a>
+    </span>
+  </div>
+  <div class="wrap visitor-row">
+    <p class="visitor-counter" id="visitorCounter" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.1 12a10.8 10.8 0 0 1 19.8 0 10.8 10.8 0 0 1-19.8 0z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span id="visitorLabel"></span>
+      <strong id="visitorCount"></strong>
+    </p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   KOORDINÁTOR — ITT KELL BEÍRNI A VÉGLEGES LINKEKET (csak ez a 3 sor):
+   COORDONATOR — AICI SE SCRIU LINKURILE FINALE (doar aceste 3 rânduri):
+   1) APK_URL    : a kész APK letöltési linkje / linkul APK-ului final
+   2) SOURCE_URL : a forráscsomag (zip) linkje / linkul pachetului sursă
+   3) APP_VERSION: a kiadott verzió száma / numărul versiunii lansate
+   ===================================================================== */
+var APK_URL = "https://drive.google.com/uc?id=1wOSNRLnGDbSaJtbKeQIgYsjgLPpC0pN6&export=download";
+var SOURCE_URL = "https://drive.google.com/uc?id=1EDnI_y4U6U4hcmgTkBAEWmAPzf1X0eKk&export=download";
+var APP_VERSION = "0.2.0";
+
+var PHONE = "0742 901 804";
+
+var ICONS = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>',
+  film: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+  gauge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5.5"/><path d="M3 19h18"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>',
+  lang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>',
+  cube: '<svg class="cube" viewBox="0 0 64 64" aria-hidden="true"><path fill="#1290e8" d="M32 3 59 17.5v29L32 61 5 46.5v-29z"/><path fill="#0b5fa8" d="M32 3 59 17.5 32 32 5 17.5z"/><path fill="rgba(0,0,0,.35)" d="M5 17.5 32 32v29L5 46.5z"/></svg>'
+};
+
+var UI = {
+  ro: {
+    title: "BlueBox Letöltő — descărcare gratuită video și MP3 pentru Android",
+    meta: "BlueBox Letöltő — aplicație Android gratuită pentru descărcarea videoclipurilor publice ca video MP4 sau sunet MP3, cu alegerea calității. Interfață în română și maghiară, fără reclame.",
+    nav: [["Programe BlueBox", "index.html"], ["Descărcare", "#descarca"], ["Instalare", "#instalare"], ["Contact", "#contact"]],
+    heroEyebrow: "Aplicație gratuită pentru Android",
+    heroTitle: 'BlueBox Letöltő — video și MP3, <span class="accent">simplu</span>',
+    heroIntro: "Lipești linkul unui videoclip public sau îl trimiți prin meniul Partajare, alegi video MP4 ori sunet MP3 și calitatea dorită, iar fișierul ajunge direct pe telefonul tău. Gratuit, fără reclame, cu interfață în română și maghiară.",
+    apkBtn: "Descarcă aplicația (APK)",
+    heroCta2: "Cum se instalează",
+    dlMeta: "Versiunea {v} · Android 8.0 sau mai nou · telefon pe 64 de biți (arm64) · gratuit",
+    trust: ["Complet gratuită", "Fără reclame", "Română și maghiară"],
+    prevEyebrow: "Cum arată aplicația",
+    prevTitle: "Simplă, mare și ușor de folosit",
+    prevSub: "Totul se face din câteva atingeri: link, format, calitate, descărcare. Fără cont, fără înregistrare.",
+    illusNote: "Imaginile de mai sus sunt ilustrații fidele ale interfeței reale a aplicației.",
+    phoneCaps: [
+      "Ecranul principal: lipești linkul, alegi formatul și calitatea.",
+      "Descărcarea în curs, cu progres și timp rămas estimat.",
+      "Fișierele descărcate, gata de deschis sau de trimis mai departe."
+    ],
+    app: {
+      sub: "Video și audio, simplu",
+      hero: "Lipește linkul.\nNoi îl descărcăm.",
+      heroSub: "Ca videoclip sau fișier audio MP3, direct pe telefonul tău.",
+      linkHint: "Linkul videoclipului", paste: "Lipește",
+      format: "Format", video: "Video", audio: "Audio MP3",
+      vq: "Calitatea video", aq: "Calitatea audio",
+      best: "Cea mai bună",
+      start: "Începe descărcarea",
+      note: "Descarcă doar conținut pe care ai dreptul să îl descarci.",
+      tabDl: "Descărcare", tabFiles: "Fișiere", tabAbout: "Despre",
+      recent: "Descărcări recente",
+      progMeta: "64% · mai sunt aprox. 0:42",
+      cancel: "Descărcare în curs · 64% — anulare",
+      files: "Fișiere descărcate",
+      open: "Deschide", share: "Partajează",
+      done: "Gata", sizeV: "MP4 · 48,2 MB", sizeA: "MP3 · 9,6 MB",
+      sampleV: "Videoclipul meu preferat", sampleA: "Melodia preferată",
+      bbSub: "Software profesional la cele mai bune prețuri"
+    },
+    featEyebrow: "Ce poate aplicația",
+    featTitle: "Tot ce trebuie, nimic în plus",
+    featSub: "O aplicație mică și cinstită, făcută de BlueBox Design pentru folosire zilnică.",
+    features: [
+      ["share", "Pornire din Partajare", "În YouTube, Facebook, TikTok sau browser apeși Partajare, alegi BlueBox Letöltő, iar linkul ajunge singur în aplicație. Sau îl lipești din clipboard."],
+      ["film", "Video sau MP3", "Dintr-un singur link obții videoclipul ca MP4 sau doar sunetul, ca MP3 — cum ai nevoie."],
+      ["gauge", "Alegerea calității", "La video: cea mai bună, 1080p, 720p sau 480p. La MP3: 320, 192 sau 128 kbps. Calitate mai mică înseamnă fișier mai mic și descărcare mai rapidă."],
+      ["download", "Progres și oprire", "Vezi cât s-a descărcat și cât mai durează, și poți opri oricând. Erorile sunt explicate pe înțelesul tuturor, în română sau maghiară."],
+      ["folder", "Fișierele rămân la tine", "Fișierele gata ajung în folderul Descărcări/BlueBoxLetolto, de unde le poți deschide sau trimite mai departe din aplicație."],
+      ["refresh", "Motor actualizabil", "Dacă un site își schimbă sistemul și descărcarea nu pornește, actualizezi motorul de descărcare din aplicație, din pagina Despre."]
+    ],
+    howEyebrow: "Cum funcționează",
+    howTitle: "Trei pași și gata",
+    how: [
+      ["Trimite sau lipește linkul", "Din meniul Partajare al aplicației în care te uiți la video, sau lipești linkul copiat."],
+      ["Alege formatul și calitatea", "Video MP4 sau sunet MP3, la calitatea potrivită pentru telefonul și spațiul tău."],
+      ["Apasă Descarcă", "Fișierul se salvează în Descărcări/BlueBoxLetolto și îl poți deschide sau partaja imediat."]
+    ],
+    instEyebrow: "Instalare",
+    instTitle: "Instalarea durează un minut",
+    instSub: "Aplicația se instalează direct din fișierul APK, pentru că magazinele de aplicații nu permit descărcătoare de acest fel. Este aceeași aplicație, doar drumul e altul:",
+    inst: [
+      ["Descarcă APK-ul", "Apasă butonul de descărcare de pe această pagină, de pe telefonul Android."],
+      ["Deschide fișierul", "Deschide fișierul descărcat din notificări sau din folderul Descărcări."],
+      ["Permite instalarea", "Android te întreabă dacă permiți instalarea din această sursă. Apasă Setări, activează permisiunea pentru browser, apoi revino."],
+      ["Instalează", "Apasă Instalează și așteaptă câteva secunde. Nu ai nevoie de cont și nu plătești nimic."],
+      ["Deschide și folosește", "Deschide BlueBox Letöltő, lipește primul link și descarcă."]
+    ],
+    instNote: "Actualizare: când apare o versiune nouă, descarci noul APK de pe această pagină și îl instalezi peste cel vechi — setările și lista de descărcări rămân. Dacă descărcarea de pe un site nu mai pornește, întâi actualizează motorul din aplicație: Despre → Actualizează motorul de descărcare.",
+    legalTitle: "Folosește-o legal",
+    legalText1: "Descarcă doar conținut pe care ai dreptul să îl descarci: încărcările tale proprii, conținut cu licență liberă sau conținut pentru care ai permisiune. Respectă drepturile de autor și regulile site-ului de unde descarci.",
+    legalText2: "Conținutul protejat (DRM), cel cu plată sau cel care cere autentificare — de exemplu Netflix, Max sau Disney+ — nu poate fi descărcat, iar aplicația nu ocolește protecții, plățile sau autentificarea.",
+    srcEyebrow: "Licență și cod sursă",
+    srcTitle: "Software liber, sub licența GPL-3.0",
+    srcText1: "Motorul de descărcare este yt-dlp, rulat pe Android prin biblioteca youtubedl-android, cu ffmpeg pentru conversia în MP3. Acestea sunt sub licența GNU GPL-3.0, de aceea și BlueBox Letöltő este disponibil sub GPL-3.0: îl poți folosi, studia și redistribui în condițiile licenței.",
+    srcText2: "Codul sursă complet este disponibil în pachetul sursă de lângă aplicație; textul integral al licenței se află în fișierul LICENSE din pachet. yt-dlp: github.com/yt-dlp/yt-dlp · youtubedl-android: github.com/yausername/youtubedl-android",
+    srcBoxTitle: "Pachetul sursă",
+    srcBoxText: "Codul sursă al aplicației, sub licența GPL-3.0, în aceeași versiune cu APK-ul descărcat.",
+    sourceBtn: "Descarcă codul sursă (zip)",
+    contactTitle: "Ai o întrebare sau o problemă?",
+    contactText: "Scrie-ne sau sună-ne în română sau maghiară. Și dacă ai o firmă, aruncă o privire și la programele noastre profesionale pentru saloane, restaurante și nu numai.",
+    contactCall: "Sună acum", contactFb: "Scrie-ne pe Facebook",
+    backBtn: "Vezi programele BlueBox",
+    footPrograms: "Programele BlueBox",
+    visitors: "Vizite pe această pagină"
+  },
+  hu: {
+    title: "BlueBox Letöltő — ingyenes videó- és MP3-letöltő Androidra",
+    meta: "BlueBox Letöltő — ingyenes Android alkalmazás nyilvánosan elérhető videók letöltéséhez MP4 videóként vagy MP3 hangként, minőségválasztással. Magyar és román felület, reklámok nélkül.",
+    nav: [["BlueBox programok", "index.html"], ["Letöltés", "#descarca"], ["Telepítés", "#instalare"], ["Kapcsolat", "#contact"]],
+    heroEyebrow: "Ingyenes Android alkalmazás",
+    heroTitle: 'BlueBox Letöltő — videó és MP3, <span class="accent">egyszerűen</span>',
+    heroIntro: "Beilleszted egy nyilvánosan elérhető videó linkjét, vagy elküldöd a Megosztás menüből, kiválasztod az MP4 videót vagy az MP3 hangot és a minőséget, a fájl pedig egyenesen a telefonodra kerül. Ingyenes, reklámmentes, magyar és román felülettel.",
+    apkBtn: "Alkalmazás letöltése (APK)",
+    heroCta2: "Telepítési útmutató",
+    dlMeta: "{v} verzió · Android 8.0 vagy újabb · 64 bites telefon (arm64) · ingyenes",
+    trust: ["Teljesen ingyenes", "Reklámmentes", "Magyar és román felület"],
+    prevEyebrow: "Így néz ki az alkalmazás",
+    prevTitle: "Egyszerű, nagy, könnyen kezelhető",
+    prevSub: "Minden néhány érintésből megvan: link, formátum, minőség, letöltés. Fiók és regisztráció nélkül.",
+    illusNote: "A fenti képek az alkalmazás valódi felületének hű illusztrációi.",
+    phoneCaps: [
+      "A főképernyő: beilleszted a linket, kiválasztod a formátumot és a minőséget.",
+      "A folyamatban lévő letöltés, folyamatjelzővel és hátralévő idővel.",
+      "A letöltött fájlok, megnyitásra vagy továbbküldésre készen."
+    ],
+    app: {
+      sub: "Videó és hang, egyszerűen",
+      hero: "Illeszd be a linket.\nMi letöltjük.",
+      heroSub: "Videóként vagy MP3 hangfájlként, közvetlenül a telefonodra.",
+      linkHint: "Videó linkje", paste: "Beillesztés",
+      format: "Formátum", video: "Videó", audio: "MP3 hang",
+      vq: "Videóminőség", aq: "Hangminőség",
+      best: "Legjobb",
+      start: "Letöltés indítása",
+      note: "Csak olyan tartalmat tölts le, amelynek letöltésére jogosult vagy.",
+      tabDl: "Letöltés", tabFiles: "Fájlok", tabAbout: "Névjegy",
+      recent: "Legutóbbi letöltések",
+      progMeta: "64% · még kb. 0:42",
+      cancel: "Letöltés folyamatban · 64% — megszakítás",
+      files: "Letöltött fájlok",
+      open: "Megnyitás", share: "Megosztás",
+      done: "Kész", sizeV: "MP4 · 48,2 MB", sizeA: "MP3 · 9,6 MB",
+      sampleV: "A kedvenc videóm", sampleA: "A kedvenc dalom",
+      bbSub: "Professzionális szoftverek a legjobb árakon"
+    },
+    featEyebrow: "Mit tud az alkalmazás",
+    featTitle: "Minden, ami kell — semmi felesleges",
+    featSub: "Kicsi, becsületes alkalmazás a BlueBox Designtól, mindennapi használatra.",
+    features: [
+      ["share", "Indítás megosztásból", "YouTube-ban, Facebookon, TikTokon vagy a böngészőben megnyomod a Megosztást, kiválasztod a BlueBox Letöltőt, a link magától bekerül. Vagy beilleszted vágólapról."],
+      ["film", "Videó vagy MP3", "Egyetlen linkből megkapod a videót MP4-ként, vagy csak a hangot MP3-ban — ahogy éppen kell."],
+      ["gauge", "Minőségválasztás", "Videónál: Legjobb, 1080p, 720p vagy 480p. MP3-nál: 320, 192 vagy 128 kbps. Kisebb minőség, kisebb fájl, gyorsabb letöltés."],
+      ["download", "Folyamatjelző és megszakítás", "Látod, mennyi töltődött le és mennyi van hátra, és bármikor megszakíthatod. A hibák érthető üzenettel jelennek meg, magyarul vagy románul."],
+      ["folder", "A fájlok nálad maradnak", "A kész fájlok a Letöltések/BlueBoxLetolto mappába kerülnek, ahonnan az alkalmazásból meg is nyithatod vagy továbbküldheted őket."],
+      ["refresh", "Frissíthető motor", "Ha egy oldal megváltoztatja a rendszerét és nem indul a letöltés, a Névjegy oldalon frissíted a letöltőmotort az alkalmazásból."]
+    ],
+    howEyebrow: "Így működik",
+    howTitle: "Három lépés, és kész",
+    how: [
+      ["Küldd el vagy illeszd be a linket", "Annak az alkalmazásnak a Megosztás menüjéből, ahol a videót nézed, vagy beilleszted a másolt linket."],
+      ["Válaszd ki a formátumot és a minőséget", "MP4 videó vagy MP3 hang, a telefonodhoz és a szabad helyedhez illő minőségben."],
+      ["Nyomd meg a Letöltést", "A fájl a Letöltések/BlueBoxLetolto mappába kerül, és azonnal megnyithatod vagy megoszthatod."]
+    ],
+    instEyebrow: "Telepítés",
+    instTitle: "A telepítés egy perc",
+    instSub: "Az alkalmazás közvetlenül az APK fájlból települ, mert az alkalmazásboltok nem engedik az ilyen letöltőket. Ugyanaz az alkalmazás, csak az út más:",
+    inst: [
+      ["Töltsd le az APK-t", "Nyomd meg ezen az oldalon a letöltés gombot, az Android telefonodról."],
+      ["Nyisd meg a fájlt", "Nyisd meg a letöltött fájlt az értesítésekből vagy a Letöltések mappából."],
+      ["Engedélyezd a telepítést", "Az Android megkérdezi, engedélyezed-e a telepítést ebből a forrásból. Nyomd meg a Beállításokat, kapcsold be az engedélyt a böngészőnek, majd lépj vissza."],
+      ["Telepítsd", "Nyomd meg a Telepítést, és várj néhány másodpercet. Fiók nem kell, fizetni sem kell semmit."],
+      ["Nyisd meg és használd", "Nyisd meg a BlueBox Letöltőt, illeszd be az első linket, és tölts le."]
+    ],
+    instNote: "Frissítés: amikor új verzió jelenik meg, töltsd le az új APK-t erről az oldalról, és telepítsd a régi fölé — a beállítások és a letöltési lista megmaradnak. Ha egy oldalról nem indul a letöltés, először frissítsd a motort az alkalmazásban: Névjegy → Letöltőmotor frissítése.",
+    legalTitle: "Használd jogszerűen",
+    legalText1: "Csak olyan tartalmat tölts le, amelynek letöltésére jogosult vagy: saját feltöltést, szabad licencű tartalmat, vagy olyat, amelyre engedélyed van. Tartsd tiszteletben a szerzői jogokat és annak az oldalnak a szabályait, ahonnan letöltesz.",
+    legalText2: "Védett (DRM), fizetős vagy bejelentkezéshez kötött tartalom — például Netflix, Max vagy Disney+ — nem tölthető le, és az alkalmazás ezeket nem is kerüli meg.",
+    srcEyebrow: "Licenc és forráskód",
+    srcTitle: "Szabad szoftver, GPL-3.0 licenc alatt",
+    srcText1: "A letöltőmotor a yt-dlp, Androidon az youtubedl-android könyvtárral és az MP3-á alakításhoz ffmpeg-gel. Ezek GNU GPL-3.0 licencűek, ezért a BlueBox Letöltő is GPL-3.0 alatt érhető el: a licenc feltételei szerint használhatod, tanulmányozhatod és továbbadhatod.",
+    srcText2: "A teljes forráskód az alkalmazás melletti forráscsomagban kapható meg; a licenc teljes szövege a csomag LICENSE fájljában található. yt-dlp: github.com/yt-dlp/yt-dlp · youtubedl-android: github.com/yausername/youtubedl-android",
+    srcBoxTitle: "Forráscsomag",
+    srcBoxText: "Az alkalmazás forráskódja GPL-3.0 licenc alatt, a letöltött APK-val azonos verzióban.",
+    sourceBtn: "Forráskód letöltése (zip)",
+    contactTitle: "Kérdésed vagy problémád van?",
+    contactText: "Írj vagy hívj minket magyarul vagy románul. Ha pedig céged van, nézd meg a szalonoknak, éttermeknek és másoknak készült professzionális programjainkat is.",
+    contactCall: "Hívás most", contactFb: "Írj Facebookon",
+    backBtn: "BlueBox programok",
+    footPrograms: "BlueBox programok",
+    visitors: "Látogatás ezen az oldalon"
+  }
+};
+
+var lang = "ro";
+try {
+  var q = new URLSearchParams(window.location.search).get("lang");
+  if (q === "hu" || q === "ro") lang = q;
+} catch (e) { /* default Romanian */ }
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function phoneHTML(a, variant){
+  var head = '<div class="notch"></div>' +
+    '<div class="app-head">' + ICONS.cube +
+    '<div><b>BlueBox Letöltő</b><small>' + esc(a.sub) + '</small></div></div>';
+  var tabs = '<div class="tabbar">' +
+    '<span class="' + (variant === 3 ? "" : "sel") + '">' + ICONS.download + esc(a.tabDl) + '</span>' +
+    '<span class="' + (variant === 3 ? "sel" : "") + '">' + ICONS.folder + esc(a.tabFiles) + '</span>' +
+    '<span>' + ICONS.shield + esc(a.tabAbout) + '</span></div>';
+  var body = "";
+  if (variant === 1){
+    body =
+      '<div class="app-hero">' + esc(a.hero).replace(/\n/g, "<br />") + '</div>' +
+      '<p class="app-sub">' + esc(a.heroSub) + '</p>' +
+      '<div class="link-box">' + ICONS.link + '<span class="grow">' + esc(a.linkHint) + '</span>' +
+      '<span class="paste-btn">' + esc(a.paste) + '</span></div>' +
+      '<p class="app-label">' + esc(a.format) + '</p>' +
+      '<div class="seg"><div class="opt sel">' + ICONS.film + esc(a.video) + '</div>' +
+      '<div class="opt">' + ICONS.music + esc(a.audio) + '</div></div>' +
+      '<p class="app-label">' + esc(a.vq) + '</p>' +
+      '<div class="chips"><span class="q sel">' + esc(a.best) + '</span><span class="q">1080p</span>' +
+      '<span class="q">720p</span><span class="q">480p</span></div>' +
+      '<div class="start-btn">' + ICONS.download + esc(a.start) + '</div>' +
+      '<p class="app-note">' + esc(a.note) + '</p>';
+  } else if (variant === 2){
+    body =
+      '<p class="app-label">' + esc(a.format) + '</p>' +
+      '<div class="seg"><div class="opt">' + ICONS.film + esc(a.video) + '</div>' +
+      '<div class="opt sel">' + ICONS.music + esc(a.audio) + '</div></div>' +
+      '<p class="app-label">' + esc(a.aq) + '</p>' +
+      '<div class="chips"><span class="q sel">320 kbps</span><span class="q">192 kbps</span>' +
+      '<span class="q">128 kbps</span></div>' +
+      '<p class="app-label">' + esc(a.recent) + '</p>' +
+      '<div class="progress-box"><b>' + esc(a.sampleA) + '</b>' +
+      '<p class="meta">' + esc(a.progMeta) + '</p>' +
+      '<div class="bar"><i></i></div></div>' +
+      '<div class="start-btn">' + ICONS.download + esc(a.cancel) + '</div>' +
+      '<p class="app-note">' + esc(a.note) + '</p>';
+  } else {
+    body =
+      '<p class="app-label">' + esc(a.files) + '</p>' +
+      '<div class="recent">' +
+      '<div class="file-row"><span class="fic">MP4</span><div><b>' + esc(a.sampleV) + '</b>' +
+      '<small>' + esc(a.done) + ' · ' + esc(a.sizeV) + '</small></div>' +
+      '<span class="acts"><span>' + esc(a.open) + '</span><span>' + esc(a.share) + '</span></span></div>' +
+      '<div class="file-row"><span class="fic">MP3</span><div><b>' + esc(a.sampleA) + '</b>' +
+      '<small>' + esc(a.done) + ' · ' + esc(a.sizeA) + '</small></div>' +
+      '<span class="acts"><span>' + esc(a.open) + '</span><span>' + esc(a.share) + '</span></span></div>' +
+      '</div>' +
+      '<div class="bb-card">' + ICONS.cube +
+      '<div><b>BlueBox Design</b><small>' + esc(a.bbSub) + '</small></div></div>';
+  }
+  return '<div class="phone" aria-hidden="true">' + head + body + tabs + '</div>';
+}
+
+function render(){
+  var t = UI[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  $("metaDesc").setAttribute("content", t.meta);
+  $("langRo").setAttribute("aria-pressed", lang === "ro" ? "true" : "false");
+  $("langHu").setAttribute("aria-pressed", lang === "hu" ? "true" : "false");
+
+  $("mainNav").innerHTML = t.nav.map(function(n){
+    return '<a href="' + n[1] + '">' + esc(n[0]) + '</a>';
+  }).join("");
+
+  $("heroEyebrow").textContent = t.heroEyebrow;
+  $("heroTitle").innerHTML = t.heroTitle;
+  $("heroIntro").textContent = t.heroIntro;
+  $("apkBtn").innerHTML = ICONS.download + esc(t.apkBtn);
+  $("apkBtn").href = APK_URL;
+  $("apkBtn2").innerHTML = ICONS.download + esc(t.apkBtn);
+  $("apkBtn2").href = APK_URL;
+  $("heroCta2").textContent = t.heroCta2;
+  $("dlMeta").textContent = t.dlMeta.replace("{v}", APP_VERSION);
+  $("trustList").innerHTML = t.trust.map(function(x){
+    return '<li>' + ICONS.check + esc(x) + '</li>';
+  }).join("");
+
+  $("prevEyebrow").textContent = t.prevEyebrow;
+  $("prevTitle").textContent = t.prevTitle;
+  $("prevSub").textContent = t.prevSub;
+  $("phones").innerHTML = [1, 2, 3].map(function(v, i){
+    return '<figure class="phone-wrap" style="margin:0">' + phoneHTML(t.app, v) +
+      '<figcaption class="phone-cap">' + esc(t.phoneCaps[i]) + '</figcaption></figure>';
+  }).join("");
+  $("illusNote").textContent = t.illusNote;
+
+  $("featEyebrow").textContent = t.featEyebrow;
+  $("featTitle").textContent = t.featTitle;
+  $("featSub").textContent = t.featSub;
+  $("featGrid").innerHTML = t.features.map(function(f){
+    return '<article class="feat-card"><div class="ic">' + ICONS[f[0]] + '</div><h3>' + esc(f[1]) +
+      '</h3><p>' + esc(f[2]) + '</p></article>';
+  }).join("");
+
+  $("howEyebrow").textContent = t.howEyebrow;
+  $("howTitle").textContent = t.howTitle;
+  $("howGrid").innerHTML = t.how.map(function(s, i){
+    return '<article class="step"><div class="num">' + (i + 1) + '</div><h3>' + esc(s[0]) +
+      '</h3><p>' + esc(s[1]) + '</p></article>';
+  }).join("");
+
+  $("instEyebrow").textContent = t.instEyebrow;
+  $("instTitle").textContent = t.instTitle;
+  $("instSub").textContent = t.instSub;
+  $("instGrid").innerHTML = t.inst.map(function(s, i){
+    return '<article class="step"><div class="num">' + (i + 1) + '</div><h3>' + esc(s[0]) +
+      '</h3><p>' + esc(s[1]) + '</p></article>';
+  }).join("");
+  $("instNote").textContent = t.instNote;
+
+  $("legalTitle").textContent = t.legalTitle;
+  $("legalText1").textContent = t.legalText1;
+  $("legalText2").textContent = t.legalText2;
+
+  $("srcEyebrow").textContent = t.srcEyebrow;
+  $("srcTitle").textContent = t.srcTitle;
+  $("srcText1").textContent = t.srcText1;
+  $("srcText2").textContent = t.srcText2;
+  $("srcBoxTitle").textContent = t.srcBoxTitle;
+  $("srcBoxText").textContent = t.srcBoxText;
+  $("sourceBtn").innerHTML = ICONS.download + esc(t.sourceBtn);
+  $("sourceBtn").href = SOURCE_URL;
+
+  $("contactTitle").textContent = t.contactTitle;
+  $("contactText").textContent = t.contactText;
+  $("contactCall").innerHTML = ICONS.phone + esc(t.contactCall) + " · " + PHONE;
+  $("contactFb").innerHTML = ICONS.fb + esc(t.contactFb);
+  $("backBtn").innerHTML = esc(t.backBtn) + ICONS.arrow;
+  $("footPrograms").textContent = t.footPrograms;
+  paintVisitorCounter();
+}
+
+function setLang(next){
+  if (next === lang) return;
+  lang = next;
+  render();
+}
+$("langRo").addEventListener("click", function(){ setLang("ro"); });
+$("langHu").addEventListener("click", function(){ setLang("hu"); });
+
+/* Visitor counter for this page only (separate Abacus path, so the
+   homepage total in bluebox-design-ro/visits is not inflated). */
+var visitorTotal = null;
+function paintVisitorCounter(){
+  if (visitorTotal === null) return;
+  $("visitorLabel").textContent = UI[lang].visitors + ":";
+  $("visitorCount").textContent = visitorTotal.toLocaleString(lang === "ro" ? "ro-RO" : "hu-HU");
+  $("visitorCounter").hidden = false;
+}
+function countVisit(){
+  var base = "https://abacus.jasoncameron.dev/";
+  var counterPath = "bluebox-design-ro/descarcare";
+  var seen = false;
+  try {
+    seen = window.sessionStorage.getItem("bb-descarcare-counted") === "1";
+    window.sessionStorage.setItem("bb-descarcare-counted", "1");
+  } catch (e) { /* storage unavailable: still show the total */ }
+  function request(path){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+    return fetch(base + path, ctrl ? { signal: ctrl.signal } : undefined).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("counter " + res.status);
+      return res.json();
+    }).then(function(data){
+      var value = (data && typeof data.value === "number") ? data.value : null;
+      if (value === null) throw new Error("counter payload");
+      return value;
+    });
+  }
+  var job = seen
+    ? request("get/" + counterPath).catch(function(){ return request("hit/" + counterPath); })
+    : request("hit/" + counterPath);
+  job.then(function(value){
+    visitorTotal = value;
+    paintVisitorCounter();
+  }).catch(function(){
+    /* counter is decorative: stay hidden on any failure */
+  });
+}
+
+render();
+countVisit();
+</script>
+</body>
+</html>
