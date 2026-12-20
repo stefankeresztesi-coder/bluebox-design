@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" id="metaDesc" content="Descărcări gratuite BlueBox Design pentru Android: BlueBox Descărcător (video și MP3) și Player Retro BlueBox, player muzical retro cu vizualizări și egalizator." />
+<meta property="og:title" content="Descărcări gratuite — aplicații Android BlueBox Design" />
+<meta property="og:description" content="Două aplicații Android gratuite de la BlueBox Design: BlueBox Descărcător pentru video și MP3 și Player Retro BlueBox, player muzical retro cu 12 vizualizări și egalizator." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://stefankeresztesi-coder.github.io/bluebox-design/descarcari-gratuite.html" />
+<meta property="og:image" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg" />
+<meta property="og:image:secure_url" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BlueBox DESIGN — Creative Software Developing" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Descărcări gratuite — aplicații Android BlueBox Design" />
+<meta name="twitter:description" content="Aplicații Android gratuite: BlueBox Descărcător pentru video și MP3 și Player Retro BlueBox, player muzical retro." />
+<meta name="twitter:image" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230f7bd6' d='M32 4 58 18v28L32 60 6 46V18z'/%3E%3Cpath fill='%23063d6e' d='M32 4 58 18 32 32 6 18z'/%3E%3C/svg%3E" />
+<title>Descărcări gratuite — aplicații Android BlueBox Design</title>
+<script>
+"use strict";
+/* =====================================================================
+   KOORDINÁTOR — ITT KELL BEÍRNI A RETRO LEJÁTSZÓ VÉGLEGES LINKJÉT:
+   COORDONATOR — AICI SE SCRIE LINKUL FINAL AL PLAYERULUI RETRO:
+   1) RETRO_APK_URL: a kész APK letöltési linkje (GitHub Release)
+                     linkul de descărcare al APK-ului final
+   2) RETRO_VERSION: a kiadott verzió száma / numărul versiunii lansate
+   A letöltés gomb automatikusan ezt a linket kapja, mást nem kell
+   módosítani. / Butonul de descărcare primește automat acest link.
+   ===================================================================== */
+const RETRO_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/retro-player-v0.1.2/bluebox-retro-player-v0.1.2.apk";
+const RETRO_VERSION = "v0.1.2";
+</script>
+<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#05070a; --bg2:#090d13; --card:#0c1119; --card2:#101724;
+  --line:#1c2735; --line2:#27364a;
+  --text:#f4f7fb; --muted:#a7b4c4; --muted2:#7e8da0;
+  --blue:#1290e8; --blue2:#2ea3ff; --blue-deep:#0b5fa8;
+  --amber:#f5b73d; --teal:#2dd4bf;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Archivo","Manrope",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--blue2)}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:84px}
+
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(5,7,10,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand-name{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:.01em;white-space:nowrap}
+.brand-name span{font-weight:600;color:var(--muted)}
+nav.main{display:flex;gap:6px;margin-left:auto}
+nav.main a{
+  color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+}
+nav.main a:hover{color:var(--text);background:var(--card2)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;flex:none}
+.lang button{
+  background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.85rem;
+  padding:0 15px;min-height:40px;letter-spacing:.04em;
+}
+.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.header-call{
+  display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;
+  text-decoration:none;font-weight:800;font-size:.92rem;padding:10px 16px;border-radius:999px;min-height:42px;white-space:nowrap;
+}
+.header-call:hover{background:var(--blue2)}
+
+.hero{
+  background:radial-gradient(90% 130% at 50% -20%,rgba(18,144,232,.30),transparent 60%),#000;
+  border-bottom:1px solid var(--line);text-align:center;padding:64px 0 66px;overflow:hidden;
+}
+.eyebrow{color:var(--blue2);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,5.4vw,3.5rem);font-weight:800;max-width:20ch;margin:0 auto;text-wrap:balance}
+.hero h1 .accent{color:var(--blue2)}
+.hero .intro{max-width:66ch;margin:20px auto 0;color:var(--muted);font-size:clamp(1.02rem,2vw,1.16rem)}
+
+.section{padding:72px 0}
+.section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;text-wrap:balance}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.app-card{
+  display:flex;flex-direction:column;
+  background:radial-gradient(110% 90% at 92% -20%,rgba(18,144,232,.22),transparent 55%),var(--card);
+  border:1px solid var(--line2);border-radius:24px;padding:36px 34px;
+}
+.app-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+.app-ic{
+  width:58px;height:58px;flex:none;border-radius:16px;
+  background:linear-gradient(140deg,#12304a,#0c2b3a);border:1px solid #1e4a6b;
+  display:flex;align-items:center;justify-content:center;
+}
+.app-ic svg{width:29px;height:29px;color:#7dd3fc}
+.free-badge{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(45,212,191,.14);
+  border:1px solid rgba(45,212,191,.45);color:#5eead4;border-radius:999px;
+  padding:5px 13px;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.app-card h2{font-size:clamp(1.45rem,2.6vw,1.85rem);font-weight:800;text-wrap:balance}
+.app-tag{color:var(--blue2);font-weight:700;margin-top:6px}
+.app-desc{color:var(--muted);margin-bottom:20px}
+.feat-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:11px}
+.feat-list li{display:flex;align-items:flex-start;gap:10px;font-weight:600;font-size:.99rem}
+.feat-list svg{width:20px;height:20px;color:var(--teal);flex:none;margin-top:2px}
+.legal-note{
+  background:rgba(245,183,61,.08);border:1px solid rgba(245,183,61,.4);
+  border-radius:14px;padding:14px 17px;font-size:.92rem;color:#e8d9b8;margin-bottom:22px;
+}
+.app-meta{color:var(--muted2);font-size:.93rem;font-weight:700;margin-bottom:18px}
+.app-actions{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 26px;border-radius:999px;font-weight:800;font-size:1rem;
+  text-decoration:none;border:1px solid transparent;min-height:52px;transition:background .15s,border-color .15s;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue2)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue2)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{position:relative;padding:30px 24px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.step .num{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:2.1rem;color:transparent;
+  -webkit-text-stroke:1.5px var(--blue);line-height:1;margin-bottom:16px;
+}
+.step h3{font-size:1.08rem;font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+.note{
+  margin-top:24px;background:rgba(18,144,232,.09);border:1px solid rgba(18,144,232,.35);
+  border-radius:14px;padding:17px 20px;font-size:.98rem;color:#cfe7fa;
+}
+
+.contact-box{
+  background:radial-gradient(110% 160% at 90% -20%,rgba(18,144,232,.32),transparent 55%),var(--card);
+  border:1px solid var(--line2);border-radius:24px;padding:52px 40px;text-align:center;
+}
+.contact-box h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;text-wrap:balance}
+.contact-box p{color:var(--muted);max-width:56ch;margin:16px auto 0}
+.phone-big{
+  display:inline-block;margin-top:28px;font-family:"Archivo",sans-serif;font-weight:800;
+  font-size:clamp(1.7rem,5vw,2.6rem);color:#fff;text-decoration:none;letter-spacing:.01em;padding:6px 10px;
+}
+.phone-big:hover{color:var(--blue2)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted2);font-size:.92rem}
+.footer-in{display:flex;gap:16px 34px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 2px;display:inline-block}
+footer a:hover{color:var(--blue2)}
+.visitor-row{display:flex;justify-content:center;margin-top:24px}
+.visitor-counter{
+  display:inline-flex;align-items:center;gap:9px;margin:0;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;color:var(--muted);font-weight:600;font-size:.92rem;
+}
+.visitor-counter[hidden]{display:none}
+.visitor-counter svg{width:18px;height:18px;color:var(--blue2);flex:none}
+.visitor-counter strong{color:var(--text);font-family:"Archivo","Manrope",sans-serif;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+@media (max-width:960px){
+  nav.main{display:none}
+  .apps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .section{padding:54px 0}
+  .hero{padding:44px 0 52px}
+  .steps{grid-template-columns:1fr}
+  .app-card{padding:30px 24px}
+  .contact-box{padding:40px 22px}
+  .header-call span{display:none}
+  .header-call{padding:10px 13px}
+  .brand-name{font-size:1rem}
+}
+@media (max-width:560px){
+  .cta-row .btn,.app-actions .btn{width:100%}
+  .wrap{width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" id="brandLink" href="index.html" aria-label="BlueBox Design">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1290e8" d="M32 3 59 17.5v29L32 61 5 46.5v-29z"/><path fill="#0b5fa8" d="M32 3 59 17.5 32 32 5 17.5z"/><path fill="rgba(0,0,0,.35)" d="M5 17.5 32 32v29L5 46.5z"/></svg>
+      <span class="brand-name">BlueBox <span>DESIGN</span></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Menu"></nav>
+    <div class="lang" role="group" aria-label="RO / HU">
+      <button type="button" id="langRo" aria-pressed="true">RO</button>
+      <button type="button" id="langHu" aria-pressed="false">HU</button>
+    </div>
+    <a class="header-call" href="tel:+40742901804"><span>0742 901 804</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="intro" id="heroIntro"></p>
+    </div>
+  </div>
+
+  <section class="section" id="aplicatii">
+    <div class="wrap">
+      <div class="apps">
+
+        <article class="app-card">
+          <div class="app-top">
+            <div class="app-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
+            </div>
+            <div>
+              <span class="free-badge" id="dlBadge"></span>
+              <h2 id="dlName"></h2>
+              <p class="app-tag" id="dlTag"></p>
+            </div>
+          </div>
+          <p class="app-desc" id="dlDesc"></p>
+          <ul class="feat-list" id="dlFeats"></ul>
+          <p class="legal-note" id="dlLegal"></p>
+          <p class="app-meta" id="dlMeta"></p>
+          <div class="app-actions">
+            <a class="btn btn-primary" id="dlBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/letolto-v0.2.0/bluebox-letolto-v0.2.0.apk" rel="noopener"></a>
+            <a class="btn btn-ghost" id="dlDetails" href="descarcare.html"></a>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-top">
+            <div class="app-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+            </div>
+            <div>
+              <span class="free-badge" id="retroBadge"></span>
+              <h2 id="retroName"></h2>
+              <p class="app-tag" id="retroTag"></p>
+            </div>
+          </div>
+          <p class="app-desc" id="retroDesc"></p>
+          <ul class="feat-list" id="retroFeats"></ul>
+          <p class="app-meta" id="retroMeta"></p>
+          <div class="app-actions">
+            <!-- KOORDINÁTOR / COORDONATOR: a gomb linkje a lap elején
+                 lévő RETRO_APK_URL konstansból jön (egyetlen hely).
+                 Linkul butonului vine din constanta RETRO_APK_URL
+                 de la începutul paginii (un singur loc). -->
+            <a class="btn btn-primary" id="retroBtn" href="#" rel="noopener"></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="instalare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" id="instEyebrow"></p>
+        <h2 id="instTitle"></h2>
+        <p id="instSub"></p>
+      </div>
+      <div class="steps" id="instGrid"></div>
+      <p class="note" id="instNote"></p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2 id="contactTitle"></h2>
+        <p id="contactText"></p>
+        <a class="phone-big" href="tel:+40742901804">0742 901 804</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+40742901804" id="contactCall"></a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener" id="contactFb"></a>
+          <a class="btn btn-ghost" href="index.html" id="backBtn"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© BlueBox Design — Creative Software Developing</span>
+    <span>
+      <a href="index.html" id="footPrograms"></a>
+      &nbsp;·&nbsp;
+      <a href="tel:+40742901804">0742 901 804</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener">Facebook</a>
+    </span>
+  </div>
+  <div class="wrap visitor-row">
+    <p class="visitor-counter" id="visitorCounter" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.1 12a10.8 10.8 0 0 1 19.8 0 10.8 10.8 0 0 1-19.8 0z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span id="visitorLabel"></span>
+      <strong id="visitorCount"></strong>
+    </p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var DOWNLOADER_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/letolto-v0.2.0/bluebox-letolto-v0.2.0.apk";
+var DOWNLOADER_VERSION = "v0.2.0";
+var PHONE = "0742 901 804";
+
+var ICONS = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>'
+};
+
+var UI = {
+  ro: {
+    title: "Descărcări gratuite — aplicații Android BlueBox Design",
+    meta: "Descărcări gratuite BlueBox Design pentru Android: BlueBox Descărcător (video și MP3) și Player Retro BlueBox, player muzical retro cu vizualizări și egalizator.",
+    nav: [["Pagina principală", "index.html"], ["Aplicații", "#aplicatii"], ["Instalare", "#instalare"], ["Contact", "#contact"]],
+    heroEyebrow: "Aplicații Android gratuite",
+    heroTitle: 'Descărcări <span class="accent">gratuite</span>',
+    heroIntro: "Două aplicații Android de la BlueBox Design, complet gratuite: un descărcător de video și MP3 și un player muzical retro. Descarcă fișierul APK, instalează-l și folosește-l — fără cont.",
+    badge: "Gratuit",
+    downloadBtn: "Descarcă aplicația",
+    detailsBtn: "Detalii",
+    metaLine: "{v} · Android 8.0 sau mai nou · telefon pe 64 de biți (arm64)",
+    dlName: "BlueBox Descărcător",
+    dlTag: "Descărcător de video și MP3",
+    dlDesc: "Descarcă videoclipuri publice ca video MP4 sau doar sunetul, ca MP3. Lipești linkul sau îl trimiți direct din Partajare, alegi calitatea, și gata.",
+    dlFeats: [
+      "Video MP4 sau sunet MP3, la alegere",
+      "Alegerea calității video și a sunetului",
+      "Pornire direct din Partajare sau prin lipirea linkului",
+      "Interfață în română și maghiară, fără reclame"
+    ],
+    dlLegal: "Folosește aplicația doar pentru conținut pe care ai dreptul să îl descarci. Conținutul protejat prin DRM nu poate fi descărcat.",
+    retroName: "Player Retro BlueBox",
+    retroTag: "Player muzical retro",
+    retroDesc: "Ascultă-ți muzica de pe telefon într-un player cu aspect retro, cu vizualizări animate și comandă rapidă chiar și cu ecranul blocat.",
+    retroFeats: [
+      "12 vizualizări animate",
+      "Egalizator pentru reglarea sunetului",
+      "Comandă mini în fundal, în timp ce folosești alte aplicații",
+      "Comandă de pe ecranul blocat",
+      "Listă de redare proprie"
+    ],
+    instEyebrow: "Instalare",
+    instTitle: "Instalarea durează un minut",
+    instSub: "Aplicațiile se instalează direct din fișierul APK descărcat de pe această pagină.",
+    inst: [
+      ["Descarcă fișierul APK", "Apasă butonul de descărcare al aplicației dorite și așteaptă terminarea descărcării."],
+      ["Permite instalarea", "Dacă telefonul cere, permite instalarea aplicațiilor din browserul sau aplicația de fișiere folosită („Aplicații necunoscute”)."],
+      ["Instalează și deschide", "Deschide fișierul descărcat, apasă „Instalează”, apoi deschide aplicația de pe ecranul principal."]
+    ],
+    instNote: "Ambele aplicații funcționează pe telefoane Android pe 64 de biți (arm64), cu Android 8.0 sau mai nou.",
+    contactTitle: "Ai nevoie de ajutor sau de un program pentru afacerea ta?",
+    contactText: "Sună-ne sau scrie-ne pe Facebook — răspundem în română și maghiară.",
+    contactCall: "Sună-ne",
+    contactFb: "Facebook: BlueBoxDesign.ro",
+    backBtn: "Înapoi la pagina principală",
+    footPrograms: "Programele BlueBox",
+    visitors: "Vizite în total"
+  },
+  hu: {
+    title: "Ingyenes letöltések — BlueBox Design Android alkalmazások",
+    meta: "Ingyenes BlueBox Design letöltések Androidra: BlueBox Letöltő (videó és MP3) és BlueBox Retro Lejátszó, retro zenelejátszó vizualizációkkal és hangszínszabályzóval.",
+    nav: [["Főoldal", "index.html?lang=hu"], ["Alkalmazások", "#aplicatii"], ["Telepítés", "#instalare"], ["Kapcsolat", "#contact"]],
+    heroEyebrow: "Ingyenes Android alkalmazások",
+    heroTitle: 'Ingyenes <span class="accent">letöltések</span>',
+    heroIntro: "Két Android alkalmazás a BlueBox Designtól, teljesen ingyen: egy videó- és MP3-letöltő és egy retro zenelejátszó. Töltsd le az APK fájlt, telepítsd, és már használhatod is — fiók nélkül.",
+    badge: "Ingyenes",
+    downloadBtn: "Alkalmazás letöltése",
+    detailsBtn: "Részletek",
+    metaLine: "{v} · Android 8.0 vagy újabb · 64 bites telefon (arm64)",
+    dlName: "BlueBox Letöltő",
+    dlTag: "Videó- és MP3-letöltő",
+    dlDesc: "Nyilvánosan elérhető videókat tölthetsz le MP4 videóként, vagy csak a hangot MP3-ban. Beilleszted a linket, vagy elküldöd megosztásból, kiválasztod a minőséget, és kész.",
+    dlFeats: [
+      "MP4 videó vagy MP3 hang, választás szerint",
+      "Videó- és hangminőség kiválasztása",
+      "Indítás közvetlenül megosztásból vagy a link beillesztésével",
+      "Magyar és román felület, reklámok nélkül"
+    ],
+    dlLegal: "Az alkalmazást csak olyan tartalomhoz használd, amelynek letöltésére jogosult vagy. A DRM-védelemmel ellátott tartalom nem tölthető le.",
+    retroName: "BlueBox Retro Lejátszó",
+    retroTag: "Retro zenelejátszó",
+    retroDesc: "Hallgasd a telefonodon lévő zenét retro külsejű lejátszóban, animált vizualizációkkal és gyors vezérléssel akár lezárt képernyőről is.",
+    retroFeats: [
+      "12 animált vizualizáció",
+      "Hangszínszabályzó a hang beállításához",
+      "Mini vezérlő a háttérben, más alkalmazások használata közben",
+      "Lezárt képernyős vezérlés",
+      "Saját lejátszási lista"
+    ],
+    instEyebrow: "Telepítés",
+    instTitle: "A telepítés egy percig tart",
+    instSub: "Az alkalmazások közvetlenül az erről az oldalról letöltött APK fájlból települnek.",
+    inst: [
+      ["Töltsd le az APK fájlt", "Nyomd meg a kívánt alkalmazás letöltés gombját, és várd meg, amíg a letöltés befejeződik."],
+      ["Engedélyezd a telepítést", "Ha a telefon kéri, engedélyezd az alkalmazások telepítését a használt böngészőből vagy fájlkezelőből („Ismeretlen alkalmazások”)."],
+      ["Telepítsd és nyisd meg", "Nyisd meg a letöltött fájlt, nyomd meg a „Telepítés” gombot, majd indítsd el az alkalmazást a kezdőképernyőről."]
+    ],
+    instNote: "Mindkét alkalmazás 64 bites (arm64) Android telefonon működik, Android 8.0 vagy újabb rendszerrel.",
+    contactTitle: "Segítségre van szükséged, vagy programot keresel a vállalkozásodnak?",
+    contactText: "Hívj minket, vagy írj Facebookon — magyarul és románul is válaszolunk.",
+    contactCall: "Hívj minket",
+    contactFb: "Facebook: BlueBoxDesign.ro",
+    backBtn: "Vissza a főoldalra",
+    footPrograms: "BlueBox programok",
+    visitors: "Összes látogatás"
+  }
+};
+
+var lang = "ro";
+try {
+  var q = new URLSearchParams(window.location.search).get("lang");
+  if (q === "hu" || q === "ro") lang = q;
+} catch (e) { /* keep default */ }
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function homeHref(){ return lang === "hu" ? "index.html?lang=hu" : "index.html"; }
+
+function render(){
+  var t = UI[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  $("metaDesc").setAttribute("content", t.meta);
+  $("langRo").setAttribute("aria-pressed", lang === "ro" ? "true" : "false");
+  $("langHu").setAttribute("aria-pressed", lang === "hu" ? "true" : "false");
+  $("brandLink").href = homeHref();
+
+  $("mainNav").innerHTML = t.nav.map(function(n){
+    return '<a href="' + n[1] + '">' + esc(n[0]) + '</a>';
+  }).join("");
+
+  $("heroEyebrow").textContent = t.heroEyebrow;
+  $("heroTitle").innerHTML = t.heroTitle;
+  $("heroIntro").textContent = t.heroIntro;
+
+  $("dlBadge").textContent = t.badge;
+  $("dlName").textContent = t.dlName;
+  $("dlTag").textContent = t.dlTag;
+  $("dlDesc").textContent = t.dlDesc;
+  $("dlFeats").innerHTML = t.dlFeats.map(function(x){
+    return '<li>' + ICONS.check + '<span>' + esc(x) + '</span></li>';
+  }).join("");
+  $("dlLegal").textContent = t.dlLegal;
+  $("dlMeta").textContent = t.metaLine.replace("{v}", DOWNLOADER_VERSION);
+  $("dlBtn").innerHTML = ICONS.download + esc(t.downloadBtn);
+  $("dlBtn").href = DOWNLOADER_APK_URL;
+  $("dlDetails").innerHTML = esc(t.detailsBtn) + ICONS.arrow;
+  $("dlDetails").href = lang === "hu" ? "descarcare.html?lang=hu" : "descarcare.html";
+
+  $("retroBadge").textContent = t.badge;
+  $("retroName").textContent = t.retroName;
+  $("retroTag").textContent = t.retroTag;
+  $("retroDesc").textContent = t.retroDesc;
+  $("retroFeats").innerHTML = t.retroFeats.map(function(x){
+    return '<li>' + ICONS.check + '<span>' + esc(x) + '</span></li>';
+  }).join("");
+  $("retroMeta").textContent = t.metaLine.replace("{v}", RETRO_VERSION);
+  $("retroBtn").innerHTML = ICONS.download + esc(t.downloadBtn);
+  $("retroBtn").href = RETRO_APK_URL;
+
+  $("instEyebrow").textContent = t.instEyebrow;
+  $("instTitle").textContent = t.instTitle;
+  $("instSub").textContent = t.instSub;
+  $("instGrid").innerHTML = t.inst.map(function(s, i){
+    return '<article class="step"><div class="num">' + (i + 1) + '</div><h3>' + esc(s[0]) +
+      '</h3><p>' + esc(s[1]) + '</p></article>';
+  }).join("");
+  $("instNote").textContent = t.instNote;
+
+  $("contactTitle").textContent = t.contactTitle;
+  $("contactText").textContent = t.contactText;
+  $("contactCall").innerHTML = ICONS.phone + esc(t.contactCall) + " · " + PHONE;
+  $("contactFb").innerHTML = ICONS.fb + esc(t.contactFb);
+  $("backBtn").innerHTML = esc(t.backBtn) + ICONS.arrow;
+  $("backBtn").href = homeHref();
+  $("footPrograms").textContent = t.footPrograms;
+  $("footPrograms").href = homeHref();
+  paintVisitorCounter();
+}
+
+function setLang(next){
+  if (next === lang) return;
+  lang = next;
+  render();
+}
+$("langRo").addEventListener("click", function(){ setLang("ro"); });
+$("langHu").addEventListener("click", function(){ setLang("hu"); });
+
+/* Visitor counter for this page only (separate Abacus path, so the
+   homepage total in bluebox-design-ro/visits is not inflated). */
+var visitorTotal = null;
+function paintVisitorCounter(){
+  if (visitorTotal === null) return;
+  $("visitorLabel").textContent = UI[lang].visitors + ":";
+  $("visitorCount").textContent = visitorTotal.toLocaleString(lang === "ro" ? "ro-RO" : "hu-HU");
+  $("visitorCounter").hidden = false;
+}
+function countVisit(){
+  var base = "https://abacus.jasoncameron.dev/";
+  var counterPath = "bluebox-design-ro/descarcari-gratuite";
+  var seen = false;
+  try {
+    seen = window.sessionStorage.getItem("bb-descarcari-gratuite-counted") === "1";
+    window.sessionStorage.setItem("bb-descarcari-gratuite-counted", "1");
+  } catch (e) { /* storage unavailable: still show the total */ }
+  function request(path){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+    return fetch(base + path, ctrl ? { signal: ctrl.signal } : undefined).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("counter " + res.status);
+      return res.json();
+    }).then(function(data){
+      var value = (data && typeof data.value === "number") ? data.value : null;
+      if (value === null) throw new Error("counter payload");
+      return value;
+    });
+  }
+  var job = seen
+    ? request("get/" + counterPath).catch(function(){ return request("hit/" + counterPath); })
+    : request("hit/" + counterPath);
+  job.then(function(value){
+    visitorTotal = value;
+    paintVisitorCounter();
+  }).catch(function(){
+    /* counter is decorative: stay hidden on any failure */
+  });
+}
+
+render();
+countVisit();
+</script>
+</body>
+</html>
