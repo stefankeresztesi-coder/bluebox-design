@@ -428,19 +428,7 @@ dialog::backdrop{background:rgba(2,4,7,.82);backdrop-filter:blur(6px)}
     </div>
   </div>
 
-  <section class="section" id="programe">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" id="progEyebrow"></p>
-        <h2 id="progTitle"></h2>
-        <p id="progSub"></p>
-      </div>
-      <div class="filters" id="filters" role="group"></div>
-      <div class="grid" id="programGrid"></div>
-    </div>
-  </section>
-
-  <section class="section" id="gratuit" style="padding-top:0">
+  <section class="section" id="gratuit" style="padding-top:40px;padding-bottom:40px">
     <div class="wrap">
       <div class="free-band">
         <div>
@@ -457,6 +445,19 @@ dialog::backdrop{background:rgba(2,4,7,.82);backdrop-filter:blur(6px)}
       </div>
     </div>
   </section>
+
+  <section class="section" id="programe">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" id="progEyebrow"></p>
+        <h2 id="progTitle"></h2>
+        <p id="progSub"></p>
+      </div>
+      <div class="filters" id="filters" role="group"></div>
+      <div class="grid" id="programGrid"></div>
+    </div>
+  </section>
+
 
   <section class="section alt" id="beneficii">
     <div class="wrap">
@@ -568,7 +569,7 @@ var UI = {
   ro: {
     title: "BlueBox Design — Software profesional la cele mai bune prețuri",
     meta: "BlueBox Design — software profesional la cele mai bune prețuri. Aplicații complete pentru saloane, restaurante, saloane de îngrijire canină, educație și calendar personal cu note vocale, cu instalare, instruire și suport în română și maghiară.",
-    nav: [["Programe", "#programe"], ["Descărcări gratuite", "descarcari-gratuite.html"], ["Beneficii", "#beneficii"], ["Colaborare", "#colaborare"], ["Întrebări", "#intrebari"], ["Contact", "#contact"]],
+    nav: [["Descărcări gratuite", "descarcari-gratuite.html"], ["Programe", "#programe"], ["Beneficii", "#beneficii"], ["Colaborare", "#colaborare"], ["Întrebări", "#intrebari"], ["Contact", "#contact"]],
     heroTitle: 'Software profesional la <span class="accent">cele mai bune prețuri</span>',
     heroIntro: "Dezvoltăm aplicații complete și ușor de folosit pentru saloane, restaurante, saloane de îngrijire canină, educație și viața de zi cu zi — inclusiv un calendar personal cu note vocale. Primești instalare, instruire, documentație și suport în limba română și maghiară, fără funcții inutile și fără costuri ascunse.",
     heroCta1: "Descoperă aplicațiile", heroCta2: "Cere o demonstrație",
@@ -615,10 +616,10 @@ var UI = {
     zoomHint: "· apasă pe imagine pentru mărire",
     visualCaption: "Prezentare de funcții",
     close: "Închide", prev: "Imaginea anterioară", next: "Imaginea următoare",
-    freeBadge: "Aplicație gratuită pentru Android",
-    freeTitle: 'BlueBox Letöltő — video și MP3, <span class="accent">gratuit</span>',
-    freeText: "Cadoul nostru pentru tine: o aplicație Android gratuită și fără reclame, cu care descarci videoclipuri publice ca video MP4 sau doar sunetul, ca MP3. Lipești linkul sau îl trimiți prin Partajare, alegi calitatea, și gata.",
-    freePoints: ["Complet gratuită, fără reclame și fără cont", "Video MP4 sau sunet MP3, cu alegerea calității", "Interfață în română și maghiară"],
+    freeBadge: "Aplicații gratuite pentru Android",
+    freeTitle: 'Descărcări gratuite: <span class="accent">video, MP3 și player retro</span>',
+    freeText: "Cadoul nostru pentru tine: BlueBox Descărcător pentru videoclipuri publice ca video MP4 sau sunet MP3 și Player Retro BlueBox pentru muzica de pe telefon, ambele gratuite și fără reclame.",
+    freePoints: ["Complet gratuite, fără reclame și fără cont", "Video MP4 sau sunet MP3, cu alegerea calității", "Player retro cu egalizator, liste proprii și 12 vizualizări"],
     freeCta: "Descărcări gratuite", freeDetails: "Detalii: BlueBox Descărcător",
     freeApp: { sub: "Video și sunet, simplu", hero: "Lipește linkul.\nNoi îl descărcăm.", linkHint: "Linkul videoclipului", paste: "Lipește", video: "Video", audio: "Sunet MP3", start: "Pornește descărcarea" },
     visitors: "Vizite în total"
@@ -626,7 +627,7 @@ var UI = {
   hu: {
     title: "BlueBox Design — Professzionális szoftverek a legjobb árakon",
     meta: "BlueBox Design — professzionális szoftverek a legjobb árakon. Teljes körű programok szalonoknak, éttermeknek, kutyakozmetikáknak, oktatásra és hangjegyzetes személyes naptárra, telepítéssel, betanítással, magyar és román támogatással.",
-    nav: [["Programok", "#programe"], ["Ingyenes letöltések", "descarcari-gratuite.html?lang=hu"], ["Előnyök", "#beneficii"], ["Együttműködés", "#colaborare"], ["Kérdések", "#intrebari"], ["Kapcsolat", "#contact"]],
+    nav: [["Ingyenes letöltések", "descarcari-gratuite.html?lang=hu"], ["Programok", "#programe"], ["Előnyök", "#beneficii"], ["Együttműködés", "#colaborare"], ["Kérdések", "#intrebari"], ["Kapcsolat", "#contact"]],
     heroTitle: 'Professzionális szoftverek a <span class="accent">legjobb árakon</span>',
     heroIntro: "Teljes körű, könnyen használható programokat fejlesztünk szalonok, éttermek, kutyakozmetikák, oktatási célokra és a mindennapokra — köztük hangjegyzetes személyes naptárt is. Telepítést, betanítást, dokumentációt, valamint magyar és román nyelvű támogatást adunk, felesleges funkciók és rejtett költségek nélkül.",
     heroCta1: "Programok megtekintése", heroCta2: "Bemutató kérése",
@@ -673,10 +674,10 @@ var UI = {
     zoomHint: "· kattints a képre a nagyításhoz",
     visualCaption: "Funkcióbemutató",
     close: "Bezárás", prev: "Előző kép", next: "Következő kép",
-    freeBadge: "Ingyenes Android alkalmazás",
-    freeTitle: 'BlueBox Letöltő — videó és MP3, <span class="accent">ingyen</span>',
-    freeText: "Ajándékunk neked: ingyenes, reklámmentes Android alkalmazás, amellyel nyilvánosan elérhető videókat tölthetsz le MP4 videóként, vagy csak a hangot MP3-ban. Beilleszted a linket vagy elküldöd megosztásból, kiválasztod a minőséget, és kész.",
-    freePoints: ["Teljesen ingyenes, reklám és fiók nélkül", "MP4 videó vagy MP3 hang, minőségválasztással", "Magyar és román felület"],
+    freeBadge: "Ingyenes Android alkalmazások",
+    freeTitle: 'Ingyenes letöltések: <span class="accent">videó, MP3 és retro lejátszó</span>',
+    freeText: "Ajándékunk neked: BlueBox Letöltő nyilvánosan elérhető videók MP4 videóként vagy MP3 hangként való letöltéséhez, és BlueBox Retro Lejátszó a telefonon lévő zenéidhez, mindkettő ingyenes és reklámmentes.",
+    freePoints: ["Teljesen ingyenesek, reklám és fiók nélkül", "MP4 videó vagy MP3 hang, minőségválasztással", "Retro lejátszó hangszínszabályozóval, saját listákkal és 12 vizualizációval"],
     freeCta: "Ingyenes letöltések", freeDetails: "Részletek: BlueBox Letöltő",
     freeApp: { sub: "Videó és hang, egyszerűen", hero: "Illeszd be a linket.\nMi letöltjük.", linkHint: "Videó linkje", paste: "Beillesztés", video: "Videó", audio: "MP3 hang", start: "Letöltés indítása" },
     visitors: "Összes látogatás"
