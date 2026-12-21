@@ -319,6 +319,7 @@ footer a:hover{color:var(--blue2)}
         <a class="btn btn-ghost btn-big" href="#instalare" id="heroCta2"></a>
       </div>
       <p class="dl-meta" id="dlMeta"></p>
+      <p class="dl-meta" id="dlCount" hidden></p>
       <ul class="trust" id="trustList"></ul>
     </div>
   </div>
@@ -558,7 +559,8 @@ var UI = {
     contactCall: "Sună acum", contactFb: "Scrie-ne pe Facebook",
     backBtn: "Vezi programele BlueBox",
     footPrograms: "Programele BlueBox",
-    visitors: "Vizite pe această pagină"
+    visitors: "Vizite pe această pagină",
+    downloads: "Descărcări"
   },
   hu: {
     title: "BlueBox Letöltő — ingyenes videó- és MP3-letöltő Androidra",
@@ -644,7 +646,8 @@ var UI = {
     contactCall: "Hívás most", contactFb: "Írj Facebookon",
     backBtn: "BlueBox programok",
     footPrograms: "BlueBox programok",
-    visitors: "Látogatás ezen az oldalon"
+    visitors: "Látogatás ezen az oldalon",
+    downloads: "Letöltések"
   }
 };
 
@@ -789,6 +792,7 @@ function render(){
   $("backBtn").innerHTML = esc(t.backBtn) + ICONS.arrow;
   $("footPrograms").textContent = t.footPrograms;
   paintVisitorCounter();
+  paintDownloadCounter();
 }
 
 function setLang(next){
@@ -839,6 +843,32 @@ function countVisit(){
     /* counter is decorative: stay hidden on any failure */
   });
 }
+
+
+/* Download counter shared with the free-downloads page (Abacus). */
+var downloadTotal = null;
+function paintDownloadCounter(){
+  if (downloadTotal === null) return;
+  $("dlCount").textContent = UI[lang].downloads + ": " +
+    downloadTotal.toLocaleString(lang === "ro" ? "ro-RO" : "hu-HU");
+  $("dlCount").hidden = false;
+}
+function abacusDl(path){
+  return fetch("https://abacus.jasoncameron.dev/" + path).then(function(res){
+    if (!res.ok) throw new Error("counter " + res.status);
+    return res.json();
+  }).then(function(data){
+    if (!data || typeof data.value !== "number") throw new Error("counter payload");
+    return data.value;
+  });
+}
+abacusDl("get/bluebox-design-ro/dl-letolto").catch(function(){ return 0; })
+  .then(function(v){ downloadTotal = v; paintDownloadCounter(); });
+$("apkBtn").addEventListener("click", function(){
+  abacusDl("hit/bluebox-design-ro/dl-letolto").then(function(v){
+    downloadTotal = v; paintDownloadCounter();
+  }).catch(function(){});
+});
 
 render();
 countVisit();
