@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" id="metaDesc" content="Descărcări gratuite BlueBox Design pentru Android: BlueBox Descărcător (video și MP3) și Player Retro BlueBox, player muzical retro cu vizualizări și egalizator." />
+<meta name="description" id="metaDesc" content="Descărcări gratuite BlueBox Design pentru Android: BlueBox Descărcător (video și MP3), Player Retro BlueBox și jocul BlueBox Candy cu 30 de niveluri." />
 <meta property="og:title" content="Descărcări gratuite — aplicații Android BlueBox Design" />
-<meta property="og:description" content="Două aplicații Android gratuite de la BlueBox Design: BlueBox Descărcător pentru video și MP3 și Player Retro BlueBox, player muzical retro cu 12 vizualizări și egalizator." />
+<meta property="og:description" content="Trei aplicații Android gratuite de la BlueBox Design: BlueBox Descărcător pentru video și MP3, Player Retro BlueBox și jocul BlueBox Candy cu 30 de niveluri." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://stefankeresztesi-coder.github.io/bluebox-design/descarcari-gratuite.html" />
 <meta property="og:image" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg?v=20261220b" />
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="BlueBox DESIGN — Creative Software Developing" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Descărcări gratuite — aplicații Android BlueBox Design" />
-<meta name="twitter:description" content="Aplicații Android gratuite: BlueBox Descărcător pentru video și MP3 și Player Retro BlueBox, player muzical retro." />
+<meta name="twitter:description" content="Aplicații Android gratuite: BlueBox Descărcător, Player Retro BlueBox și jocul BlueBox Candy." />
 <meta name="twitter:image" content="https://stefankeresztesi-coder.github.io/bluebox-design/og-cover.jpg?v=20261220b" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230f7bd6' d='M32 4 58 18v28L32 60 6 46V18z'/%3E%3Cpath fill='%23063d6e' d='M32 4 58 18 32 32 6 18z'/%3E%3C/svg%3E" />
 <title>Descărcări gratuite — aplicații Android BlueBox Design</title>
@@ -290,6 +290,25 @@ footer a:hover{color:var(--blue2)}
           </div>
         </article>
 
+        <article class="app-card">
+          <div class="app-top">
+            <div class="app-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M8.5 9 3.5 5.5 5 12l-1.5 6.5L8.5 15M15.5 9l5-3.5L19 12l1.5 6.5-5-3.5"/></svg>
+            </div>
+            <div>
+              <span class="free-badge" id="candyBadge"></span>
+              <h2 id="candyName"></h2>
+              <p class="app-tag" id="candyTag"></p>
+            </div>
+          </div>
+          <p class="app-desc" id="candyDesc"></p>
+          <ul class="feat-list" id="candyFeats"></ul>
+          <p class="app-meta" id="candyMeta"></p>
+          <div class="app-actions">
+            <a class="btn btn-primary" id="candyBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/candy-v0.6.1/bluebox-candy-v0.6.1.apk" rel="noopener"></a>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -346,6 +365,8 @@ footer a:hover{color:var(--blue2)}
 "use strict";
 var DOWNLOADER_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/letolto-v0.2.1/bluebox-letolto-v0.2.1.apk";
 var DOWNLOADER_VERSION = "v0.2.1";
+var CANDY_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/candy-v0.6.1/bluebox-candy-v0.6.1.apk";
+var CANDY_VERSION = "v0.6.1";
 var PHONE = "0742 901 804";
 
 var ICONS = {
@@ -359,11 +380,11 @@ var ICONS = {
 var UI = {
   ro: {
     title: "Descărcări gratuite — aplicații Android BlueBox Design",
-    meta: "Descărcări gratuite BlueBox Design pentru Android: BlueBox Descărcător (video și MP3) și Player Retro BlueBox, player muzical retro cu vizualizări și egalizator.",
+    meta: "Descărcări gratuite BlueBox Design pentru Android: BlueBox Descărcător (video și MP3), Player Retro BlueBox și jocul BlueBox Candy cu 30 de niveluri.",
     nav: [["Pagina principală", "index.html"], ["Aplicații", "#aplicatii"], ["Instalare", "#instalare"], ["Contact", "#contact"]],
     heroEyebrow: "Aplicații Android gratuite",
     heroTitle: 'Descărcări <span class="accent">gratuite</span>',
-    heroIntro: "Două aplicații Android de la BlueBox Design, complet gratuite: un descărcător de video și MP3 și un player muzical retro. Descarcă fișierul APK, instalează-l și folosește-l — fără cont.",
+    heroIntro: "Trei aplicații Android de la BlueBox Design, complet gratuite: un descărcător de video și MP3, un player muzical retro și jocul de bomboane BlueBox Candy. Descarcă fișierul APK, instalează-l și folosește-l — fără cont.",
     badge: "Gratuit",
     downloadBtn: "Descarcă aplicația",
     detailsBtn: "Detalii",
@@ -388,6 +409,16 @@ var UI = {
       "Comandă de pe ecranul blocat",
       "Listă de redare proprie"
     ],
+    candyName: "BlueBox Candy",
+    candyTag: "Joc de bomboane (match-3)",
+    candyDesc: "Potrivește bomboanele colorate, sparge jeleul, ciocolata și cuștile și treci prin 30 de niveluri cu valuri de dificultate, muzică și voci amuzante.",
+    candyFeats: [
+      "30 de niveluri: Normal, Hard și Super Hard",
+      "Obstacole: jeleu, ciocolată care se întinde și cuști",
+      "Bomboane speciale, combinații și boostere",
+      "Vieți, hartă de niveluri și stele",
+      "Interfață în engleză, fără reclame"
+    ],
     instEyebrow: "Instalare",
     instTitle: "Instalarea durează un minut",
     instSub: "Aplicațiile se instalează direct din fișierul APK descărcat de pe această pagină.",
@@ -396,7 +427,7 @@ var UI = {
       ["Permite instalarea", "Dacă telefonul cere, permite instalarea aplicațiilor din browserul sau aplicația de fișiere folosită („Aplicații necunoscute”)."],
       ["Instalează și deschide", "Deschide fișierul descărcat, apasă „Instalează”, apoi deschide aplicația de pe ecranul principal."]
     ],
-    instNote: "Ambele aplicații funcționează pe telefoane Android pe 64 de biți (arm64), cu Android 8.0 sau mai nou.",
+    instNote: "Toate aplicațiile funcționează pe telefoane Android pe 64 de biți (arm64), cu Android 8.0 sau mai nou.",
     contactTitle: "Ai nevoie de ajutor sau de un program pentru afacerea ta?",
     contactText: "Sună-ne sau scrie-ne pe Facebook — răspundem în română și maghiară.",
     contactCall: "Sună-ne",
@@ -407,11 +438,11 @@ var UI = {
   },
   hu: {
     title: "Ingyenes letöltések — BlueBox Design Android alkalmazások",
-    meta: "Ingyenes BlueBox Design letöltések Androidra: BlueBox Letöltő (videó és MP3) és BlueBox Retro Lejátszó, retro zenelejátszó vizualizációkkal és hangszínszabályzóval.",
+    meta: "Ingyenes BlueBox Design letöltések Androidra: BlueBox Letöltő (videó és MP3), BlueBox Retro Lejátszó és a BlueBox Candy játék 30 pályával.",
     nav: [["Főoldal", "index.html?lang=hu"], ["Alkalmazások", "#aplicatii"], ["Telepítés", "#instalare"], ["Kapcsolat", "#contact"]],
     heroEyebrow: "Ingyenes Android alkalmazások",
     heroTitle: 'Ingyenes <span class="accent">letöltések</span>',
-    heroIntro: "Két Android alkalmazás a BlueBox Designtól, teljesen ingyen: egy videó- és MP3-letöltő és egy retro zenelejátszó. Töltsd le az APK fájlt, telepítsd, és már használhatod is — fiók nélkül.",
+    heroIntro: "Három Android alkalmazás a BlueBox Designtól, teljesen ingyen: egy videó- és MP3-letöltő, egy retro zenelejátszó és a BlueBox Candy cukorkás játék. Töltsd le az APK fájlt, telepítsd, és már használhatod is — fiók nélkül.",
     badge: "Ingyenes",
     downloadBtn: "Alkalmazás letöltése",
     detailsBtn: "Részletek",
@@ -436,6 +467,16 @@ var UI = {
       "Lezárt képernyős vezérlés",
       "Saját lejátszási lista"
     ],
+    candyName: "BlueBox Candy",
+    candyTag: "Cukorkás játék (match-3)",
+    candyDesc: "Illeszd össze a színes cukorkákat, törd fel a zselét, a csokoládét és a ketreceket, és haladj végig 30 pályán nehézségi hullámokkal, zenével és mókás beszólásokkal.",
+    candyFeats: [
+      "30 pálya: Normal, Hard és Super Hard",
+      "Akadályok: zselé, terjedő csokoládé és ketrec",
+      "Speciális cukorkák, kombók és boosterek",
+      "Életek, pályatérkép és csillagok",
+      "Angol felület, reklámok nélkül"
+    ],
     instEyebrow: "Telepítés",
     instTitle: "A telepítés egy percig tart",
     instSub: "Az alkalmazások közvetlenül az erről az oldalról letöltött APK fájlból települnek.",
@@ -444,7 +485,7 @@ var UI = {
       ["Engedélyezd a telepítést", "Ha a telefon kéri, engedélyezd az alkalmazások telepítését a használt böngészőből vagy fájlkezelőből („Ismeretlen alkalmazások”)."],
       ["Telepítsd és nyisd meg", "Nyisd meg a letöltött fájlt, nyomd meg a „Telepítés” gombot, majd indítsd el az alkalmazást a kezdőképernyőről."]
     ],
-    instNote: "Mindkét alkalmazás 64 bites (arm64) Android telefonon működik, Android 8.0 vagy újabb rendszerrel.",
+    instNote: "Mindhárom alkalmazás 64 bites (arm64) Android telefonon működik, Android 8.0 vagy újabb rendszerrel.",
     contactTitle: "Segítségre van szükséged, vagy programot keresel a vállalkozásodnak?",
     contactText: "Hívj minket, vagy írj Facebookon — magyarul és románul is válaszolunk.",
     contactCall: "Hívj minket",
@@ -508,6 +549,17 @@ function render(){
   $("retroMeta").textContent = t.metaLine.replace("{v}", RETRO_VERSION);
   $("retroBtn").innerHTML = ICONS.download + esc(t.downloadBtn);
   $("retroBtn").href = RETRO_APK_URL;
+
+  $("candyBadge").textContent = t.badge;
+  $("candyName").textContent = t.candyName;
+  $("candyTag").textContent = t.candyTag;
+  $("candyDesc").textContent = t.candyDesc;
+  $("candyFeats").innerHTML = t.candyFeats.map(function(x){
+    return '<li>' + ICONS.check + '<span>' + esc(x) + '</span></li>';
+  }).join("");
+  $("candyMeta").textContent = t.metaLine.replace("{v}", CANDY_VERSION);
+  $("candyBtn").innerHTML = ICONS.download + esc(t.downloadBtn);
+  $("candyBtn").href = CANDY_APK_URL;
 
   $("instEyebrow").textContent = t.instEyebrow;
   $("instTitle").textContent = t.instTitle;
