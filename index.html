@@ -317,7 +317,7 @@ dialog::backdrop{background:rgba(2,4,7,.82);backdrop-filter:blur(6px)}
 .lb button svg{width:22px;height:22px}
 
 
-/* free app band (BlueBox Letöltő) */
+/* free app band */
 .free-band{
   display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center;
   background:radial-gradient(110% 170% at 92% -30%,rgba(18,144,232,.34),transparent 55%),var(--card);
@@ -438,7 +438,6 @@ dialog::backdrop{background:rgba(2,4,7,.82);backdrop-filter:blur(6px)}
           <ul class="free-points" id="freePoints"></ul>
           <div class="cta-row">
             <a class="btn btn-primary" href="descarcari-gratuite.html" id="freeCta"></a>
-            <a class="btn btn-ghost" href="descarcare.html" id="freeDetails"></a>
           </div>
         </div>
         <div class="free-phone" id="freePhone" aria-hidden="true"></div>
@@ -606,8 +605,7 @@ var UI = {
       ["Pot vedea programul înainte să decid?", "Da. Cere o demonstrație la telefon sau pe Facebook și îți arătăm programul potrivit afacerii tale, cu exemple concrete."],
       ["Casa de marcat și e-Factura sunt incluse?", "BeautySync și RestaurantPOS sunt pregătite pentru conectarea la casa de marcat FiscalNet, iar RestaurantPOS și pentru e-Factura prin Oblio. Configurarea se face la instalare, împreună cu tine."],
       ["Cum funcționează Lé-pés-ke pentru copii?", "Este o aplicație educațională bilingvă (maghiară–română), complet offline, fără reclame. Poate fi încercată 30 de minute de folosire efectivă, apoi se activează cu un cod. Cere detalii la telefon."],
-      ["Cum pot încerca HangNaptár, calendarul cu note vocale?", "HangNaptár are o perioadă de probă de 30 de zile, complet funcțională, pe telefoane Android (64 de biți, Android 8 sau mai nou). Pentru detalii și activare, contactează dezvoltatorul la 0742 901 804 sau pe Facebook."],
-      ["Ce este BlueBox Letöltő, aplicația gratuită?", "Este o aplicație Android gratuită și fără reclame, cu care descarci videoclipuri publice ca video MP4 sau sunet MP3, cu alegerea calității, în română și maghiară. Se descarcă de pe pagina Aplicație gratuită, direct ca fișier APK. Descarcă doar conținut pe care ai dreptul să îl descarci."]
+      ["Cum pot încerca HangNaptár, calendarul cu note vocale?", "HangNaptár are o perioadă de probă de 30 de zile, complet funcțională, pe telefoane Android (64 de biți, Android 8 sau mai nou). Pentru detalii și activare, contactează dezvoltatorul la 0742 901 804 sau pe Facebook."]
     ],
     contactTitle: "Spune-ne ce afacere ai, îți arătăm programul potrivit",
     contactText: "Sună-ne pentru o demonstrație sau o ofertă clară, în română sau maghiară. Fără obligații și fără costuri ascunse.",
@@ -617,11 +615,11 @@ var UI = {
     visualCaption: "Prezentare de funcții",
     close: "Închide", prev: "Imaginea anterioară", next: "Imaginea următoare",
     freeBadge: "Aplicații gratuite pentru Android",
-    freeTitle: 'Descărcări gratuite: <span class="accent">video, MP3, player retro și joc Candy</span>',
-    freeText: "Cadoul nostru pentru tine: BlueBox Descărcător pentru videoclipuri publice ca video MP4 sau sunet MP3, Player Retro BlueBox pentru muzica de pe telefon și jocul BlueBox Candy cu 30 de niveluri — toate gratuite și fără reclame.",
-    freePoints: ["Complet gratuite, fără reclame și fără cont", "Video MP4 sau sunet MP3, cu alegerea calității", "Player retro cu egalizator, liste proprii și 12 vizualizări", "Joc BlueBox Candy cu 30 de niveluri și obstacole"],
-    freeCta: "Descărcări gratuite", freeDetails: "Detalii: BlueBox Descărcător",
-    freeApp: { sub: "Video și sunet, simplu", hero: "Lipește linkul.\nNoi îl descărcăm.", linkHint: "Linkul videoclipului", paste: "Lipește", video: "Video", audio: "Sunet MP3", start: "Pornește descărcarea" },
+    freeTitle: 'Descărcări gratuite: <span class="accent">player retro și joc Candy</span>',
+    freeText: "Cadoul nostru pentru tine: Player Retro BlueBox pentru muzica de pe telefon și jocul BlueBox Candy cu 30 de niveluri — ambele gratuite și fără reclame.",
+    freePoints: ["Complet gratuite, fără reclame și fără cont", "Player retro cu egalizator, liste proprii și 12 vizualizări", "Joc BlueBox Candy cu 30 de niveluri și obstacole"],
+    freeCta: "Descărcări gratuite",
+    freeApp: { sub: "Joc de bomboane", hero: "Potrivește bomboanele.\n30 de niveluri.", linkHint: "Normal · Hard · Super Hard", paste: "★", video: "Jeleu", audio: "Ciocolată", start: "Joacă gratuit" },
     visitors: "Vizite în total"
   },
   hu: {
@@ -664,8 +662,7 @@ var UI = {
       ["Megnézhetem a programot döntés előtt?", "Igen. Kérj bemutatót telefonon vagy Facebookon, és megmutatjuk a vállalkozásodhoz illő programot, konkrét példákkal."],
       ["A pénztárgép és az e-Factura benne van?", "A BeautySync és a RestaurantPOS elő van készítve a FiscalNet pénztárgép-kapcsolatra, a RestaurantPOS pedig az Oblio e-Facturára is. A beállítás telepítéskor történik, veled együtt."],
       ["Hogyan működik a Lé-pés-ke gyerekeknek?", "Kétnyelvű (magyar–román) oktató alkalmazás, teljesen offline, reklámok nélkül. 30 perc tényleges használatig kipróbálható, utána aktiváló kóddal működik. Részletekért hívj minket."],
-      ["Hogyan próbálhatom ki a HangNaptárt?", "A HangNaptár 30 napig teljesen használható próbaidővel érhető el, Android-telefonokon (64 bites, Android 8 vagy újabb). Részletekért és aktiválásért vedd fel a kapcsolatot a fejlesztővel a 0742 901 804 számon vagy Facebookon."],
-      ["Mi az a BlueBox Letöltő, az ingyenes alkalmazás?", "Ingyenes, reklámmentes Android alkalmazás, amellyel nyilvánosan elérhető videókat tölthetsz le MP4 videóként vagy MP3 hangként, minőségválasztással, magyar és román felülettel. Az Ingyenes alkalmazás oldalról tölthető le, közvetlenül APK fájlként. Csak olyan tartalmat tölts le, amelynek letöltésére jogosult vagy."]
+      ["Hogyan próbálhatom ki a HangNaptárt?", "A HangNaptár 30 napig teljesen használható próbaidővel érhető el, Android-telefonokon (64 bites, Android 8 vagy újabb). Részletekért és aktiválásért vedd fel a kapcsolatot a fejlesztővel a 0742 901 804 számon vagy Facebookon."]
     ],
     contactTitle: "Mondd el, milyen vállalkozásod van, megmutatjuk a megfelelő programot",
     contactText: "Hívj minket bemutatóért vagy világos ajánlatért, magyarul vagy románul. Kötelezettség és rejtett költségek nélkül.",
@@ -675,11 +672,11 @@ var UI = {
     visualCaption: "Funkcióbemutató",
     close: "Bezárás", prev: "Előző kép", next: "Következő kép",
     freeBadge: "Ingyenes Android alkalmazások",
-    freeTitle: 'Ingyenes letöltések: <span class="accent">videó, MP3, retro lejátszó és Candy játék</span>',
-    freeText: "Ajándékunk neked: BlueBox Letöltő nyilvánosan elérhető videók MP4 videóként vagy MP3 hangként való letöltéséhez, BlueBox Retro Lejátszó a telefonon lévő zenéidhez és a BlueBox Candy játék 30 pályával — mind ingyenes és reklámmentes.",
-    freePoints: ["Teljesen ingyenesek, reklám és fiók nélkül", "MP4 videó vagy MP3 hang, minőségválasztással", "Retro lejátszó hangszínszabályozóval, saját listákkal és 12 vizualizációval", "BlueBox Candy játék 30 pályával és akadályokkal"],
-    freeCta: "Ingyenes letöltések", freeDetails: "Részletek: BlueBox Letöltő",
-    freeApp: { sub: "Videó és hang, egyszerűen", hero: "Illeszd be a linket.\nMi letöltjük.", linkHint: "Videó linkje", paste: "Beillesztés", video: "Videó", audio: "MP3 hang", start: "Letöltés indítása" },
+    freeTitle: 'Ingyenes letöltések: <span class="accent">retro lejátszó és Candy játék</span>',
+    freeText: "Ajándékunk neked: BlueBox Retro Lejátszó a telefonon lévő zenéidhez és a BlueBox Candy játék 30 pályával — mindkettő ingyenes és reklámmentes.",
+    freePoints: ["Teljesen ingyenesek, reklám és fiók nélkül", "Retro lejátszó hangszínszabályzóval, saját listákkal és 12 vizualizációval", "BlueBox Candy játék 30 pályával és akadályokkal"],
+    freeCta: "Ingyenes letöltések",
+    freeApp: { sub: "Cukorkás játék", hero: "Illeszd össze a cukorkákat.\n30 pálya.", linkHint: "Normal · Hard · Super Hard", paste: "★", video: "Zselé", audio: "Csokoládé", start: "Játssz ingyen" },
     visitors: "Összes látogatás"
   }
 };
@@ -974,13 +971,11 @@ function render(){
   }).join("");
   $("freeCta").innerHTML = esc(t.freeCta) + ICONS.arrow;
   $("freeCta").href = lang === "hu" ? "descarcari-gratuite.html?lang=hu" : "descarcari-gratuite.html";
-  $("freeDetails").innerHTML = esc(t.freeDetails) + ICONS.arrow;
-  $("freeDetails").href = lang === "hu" ? "descarcare.html?lang=hu" : "descarcare.html";
   var fa = t.freeApp;
   $("freePhone").innerHTML =
     '<div class="notch"></div>' +
     '<div class="fp-head"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1290e8" d="M32 3 59 17.5v29L32 61 5 46.5v-29z"/><path fill="#0b5fa8" d="M32 3 59 17.5 32 32 5 17.5z"/><path fill="rgba(0,0,0,.35)" d="M5 17.5 32 32v29L5 46.5z"/></svg>' +
-    '<div><b>BlueBox Letöltő</b><small>' + esc(fa.sub) + '</small></div></div>' +
+    '<div><b>BlueBox Candy</b><small>' + esc(fa.sub) + '</small></div></div>' +
     '<div class="fp-hero">' + esc(fa.hero).replace(/\n/g, "<br />") + '</div>' +
     '<div class="fp-link"><span class="grow">' + esc(fa.linkHint) + '</span><span class="fp-paste">' + esc(fa.paste) + '</span></div>' +
     '<div class="fp-seg"><div class="fp-opt sel">' + esc(fa.video) + '</div><div class="fp-opt">' + esc(fa.audio) + '</div></div>' +
