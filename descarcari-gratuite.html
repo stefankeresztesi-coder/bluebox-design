@@ -363,7 +363,7 @@ footer a:hover{color:var(--blue2)}
           <p class="app-meta" id="pizzaMeta"></p>
           <p class="dl-count" id="pizzaCount" hidden></p>
           <div class="app-actions">
-            <a class="btn btn-primary" id="pizzaBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/pizza-hero-v1.0.2/bluebox-pizza-hero-v1.0.2.apk" rel="noopener"></a>
+            <a class="btn btn-primary" id="pizzaBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/pizza-hero-v1.1.1/bluebox-pizza-hero-v1.1.1.apk" rel="noopener"></a>
             <a class="btn btn-ghost" id="pizzaFeedback" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener"></a>
           </div>
         </article>
@@ -428,8 +428,8 @@ var BLOCKS_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/r
 var BLOCKS_VERSION = "v0.2.2";
 var STAR_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/star-guard-v0.4.0/bluebox-star-guard-v0.4.0.apk";
 var STAR_VERSION = "v0.4.0";
-var PIZZA_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/pizza-hero-v1.0.2/bluebox-pizza-hero-v1.0.2.apk";
-var PIZZA_VERSION = "v1.0.2";
+var PIZZA_APK_URL = "https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/pizza-hero-v1.1.1/bluebox-pizza-hero-v1.1.1.apk";
+var PIZZA_VERSION = "v1.1.1";
 var PHONE = "0742 901 804";
 
 var ICONS = {
@@ -502,6 +502,7 @@ var UI = {
     pizzaFeats: [
       "12 niveluri cu scene introductive amuzante",
       "Luptă cu pumni, karate, genunchi, sabie și pizza aruncată",
+      "Nou în v1.1.1: atacul rotitor Super Keri cu 5 chili și TURBO invincibil cu 10 felii de pizza",
       "Șefi de nivel: Hydra, Medusa, Minotaur, Cerber, Titan de foc și dragon de pizza",
       "Nivelurile se deblochează pe rând, cele terminate pot fi rejucate",
       "3 niveluri de dificultate: Easy, Normal și Heroic",
@@ -591,6 +592,7 @@ var UI = {
     pizzaFeats: [
       "12 pálya mókás bevezető jelenetekkel",
       "Harc ököllel, karatéval, térddel, karddal és dobott pizzával",
+      "Új a v1.1.1-ben: Super Keri pörgő támadás 5 chilivel és sérthetetlen TURBO 10 pizzaszelettel",
       "Főellenségek: Hidra, Medúza, Minotaurusz, Kerberosz, Tűztitán és pizzasárkány",
       "A pályák sorban nyílnak meg, a végigvittek újrajátszhatók",
       "3 nehézségi szint: Easy, Normal és Heroic",
@@ -816,7 +818,7 @@ function loadDownloadCounters(){
      fallback if the GitHub API is unreachable. */
   var TAGS = { retroCount: "retro-player-v0.1.5", candyCount: "candy-v0.7.2",
                blocksCount: "blocks-v0.2.2", starCount: "star-guard-v0.4.0",
-               pizzaCount: "pizza-hero-v1.0.2" };
+               pizzaCount: "pizza-hero-v1.1.1" };
   fetch("https://api.github.com/repos/stefankeresztesi-coder/bluebox-design/releases?per_page=30")
     .then(function(res){ if (!res.ok) throw new Error("github " + res.status); return res.json(); })
     .then(function(releases){
