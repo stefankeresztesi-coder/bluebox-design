@@ -816,18 +816,26 @@ function loadDownloadCounters(){
      APK cancelled its fetch before it reached Abacus, so cards showed
      0 while GitHub already counted real downloads. Abacus stays as a
      fallback if the GitHub API is unreachable. */
-  var TAGS = { retroCount: "retro-player-v0.1.5", candyCount: "candy-v0.7.2",
-               blocksCount: "blocks-v0.2.2", starCount: "star-guard-v0.4.0",
-               pizzaCount: "pizza-hero-v1.1.1" };
-  fetch("https://api.github.com/repos/stefankeresztesi-coder/bluebox-design/releases?per_page=30")
+  /* Sum APK downloads across every released version of each app,
+     matched by tag prefix, so updating a game does not reset its
+     card counter to the newest version alone. */
+  var TAG_PREFIXES = { retroCount: "retro-player-", candyCount: "candy-",
+               blocksCount: "blocks-", starCount: "star-guard-",
+               pizzaCount: "pizza-hero-" };
+  fetch("https://api.github.com/repos/stefankeresztesi-coder/bluebox-design/releases?per_page=100")
     .then(function(res){ if (!res.ok) throw new Error("github " + res.status); return res.json(); })
     .then(function(releases){
-      Object.keys(TAGS).forEach(function(id){
-        var rel = releases.filter(function(r){ return r.tag_name === TAGS[id]; })[0];
-        if (!rel) return;
-        var apk = (rel.assets || []).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
-        if (!apk || typeof apk.download_count !== "number") return;
-        downloadTotals[id] = apk.download_count;
+      Object.keys(TAG_PREFIXES).forEach(function(id){
+        var total = 0, found = false;
+        releases.forEach(function(rel){
+          if (!rel.tag_name || rel.tag_name.indexOf(TAG_PREFIXES[id]) !== 0) return;
+          (rel.assets || []).forEach(function(a){
+            if (/\.apk$/i.test(a.name) && typeof a.download_count === "number"){
+              total += a.download_count; found = true;
+            }
+          });
+        });
+        if (found) downloadTotals[id] = total;
       });
       paintDownloadCounters();
     })
