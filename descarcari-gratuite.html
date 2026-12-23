@@ -143,6 +143,7 @@ nav.main a:hover{color:var(--text);background:var(--card2)}
 }
 .app-meta{color:var(--muted2);font-size:.93rem;font-weight:700;margin-bottom:18px}
 .app-actions{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.app-actions .btn{flex:1 1 240px}
 .dl-count{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;font-size:.93rem;margin:0 0 14px}
 .dl-count[hidden]{display:none}
 .dl-count svg{width:17px;height:17px;color:var(--blue2);flex:none}
@@ -275,6 +276,7 @@ footer a:hover{color:var(--blue2)}
                  Linkul butonului vine din constanta RETRO_APK_URL
                  de la începutul paginii (un singur loc). -->
             <a class="btn btn-primary" id="retroBtn" href="#" rel="noopener"></a>
+            <a class="btn btn-ghost" id="retroFeedback" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener"></a>
           </div>
         </article>
 
@@ -296,6 +298,7 @@ footer a:hover{color:var(--blue2)}
           <p class="dl-count" id="candyCount" hidden></p>
           <div class="app-actions">
             <a class="btn btn-primary" id="candyBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/candy-v0.7.2/bluebox-candy-v0.7.2.apk" rel="noopener"></a>
+            <a class="btn btn-ghost" id="candyFeedback" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener"></a>
           </div>
         </article>
 
@@ -317,6 +320,7 @@ footer a:hover{color:var(--blue2)}
           <p class="dl-count" id="blocksCount" hidden></p>
           <div class="app-actions">
             <a class="btn btn-primary" id="blocksBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/blocks-v0.2.2/bluebox-blocks-v0.2.2.apk" rel="noopener"></a>
+            <a class="btn btn-ghost" id="blocksFeedback" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener"></a>
           </div>
         </article>
 
@@ -338,6 +342,7 @@ footer a:hover{color:var(--blue2)}
           <p class="dl-count" id="starCount" hidden></p>
           <div class="app-actions">
             <a class="btn btn-primary" id="starBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/star-guard-v0.4.0/bluebox-star-guard-v0.4.0.apk" rel="noopener"></a>
+            <a class="btn btn-ghost" id="starFeedback" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener"></a>
           </div>
         </article>
 
@@ -359,6 +364,7 @@ footer a:hover{color:var(--blue2)}
           <p class="dl-count" id="pizzaCount" hidden></p>
           <div class="app-actions">
             <a class="btn btn-primary" id="pizzaBtn" href="https://github.com/stefankeresztesi-coder/bluebox-design/releases/download/pizza-hero-v1.0.2/bluebox-pizza-hero-v1.0.2.apk" rel="noopener"></a>
+            <a class="btn btn-ghost" id="pizzaFeedback" href="https://www.facebook.com/BlueBoxDesign.ro/" target="_blank" rel="noopener"></a>
           </div>
         </article>
 
@@ -444,6 +450,7 @@ var UI = {
     heroIntro: "Cinci aplicații Android de la BlueBox Design, complet gratuite: un player muzical retro, jocul de bomboane BlueBox Candy, jocul cu blocuri BlueBox Blocks jocul spațial BlueBox Star Guard și jocul de acțiune BlueBox Pizza Hero. Descarcă fișierul APK, instalează-l și folosește-l — fără cont.",
     badge: "Gratuit",
     downloadBtn: "Descarcă aplicația",
+    feedbackBtn: "Trimite feedback",
     metaLine: "{v} · Android 8.0 sau mai nou · telefon pe 64 de biți (arm64)",
     retroName: "Player Retro BlueBox",
     retroTag: "Player muzical retro",
@@ -532,6 +539,7 @@ var UI = {
     heroIntro: "Öt Android alkalmazás a BlueBox Designtól, teljesen ingyen: egy retro zenelejátszó, a BlueBox Candy cukorkás játék, a BlueBox Blocks kockás játék a BlueBox Star Guard űrjáték és a BlueBox Pizza Hero akciójáték. Töltsd le az APK fájlt, telepítsd, és már használhatod is — fiók nélkül.",
     badge: "Ingyenes",
     downloadBtn: "Alkalmazás letöltése",
+    feedbackBtn: "Visszajelzés küldése",
     metaLine: "{v} · Android 8.0 vagy újabb · 64 bites telefon (arm64)",
     retroName: "BlueBox Retro Lejátszó",
     retroTag: "Retro zenelejátszó",
@@ -702,6 +710,9 @@ function render(){
   $("pizzaMeta").textContent = t.metaLine.replace("{v}", PIZZA_VERSION);
   $("pizzaBtn").innerHTML = ICONS.download + esc(t.downloadBtn);
   $("pizzaBtn").href = PIZZA_APK_URL;
+  ["retroFeedback", "candyFeedback", "blocksFeedback", "starFeedback", "pizzaFeedback"].forEach(function(id){
+    $(id).innerHTML = ICONS.fb + esc(t.feedbackBtn);
+  });
 
   $("instEyebrow").textContent = t.instEyebrow;
   $("instTitle").textContent = t.instTitle;
