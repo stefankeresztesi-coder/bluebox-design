@@ -798,21 +798,34 @@ function abacus(path){
   });
 }
 function loadDownloadCounters(){
-  Object.keys(DOWNLOAD_KEYS).forEach(function(id){
-    abacus("get/bluebox-design-ro/" + DOWNLOAD_KEYS[id])
-      .catch(function(){ return 0; })
-      .then(function(value){ downloadTotals[id] = value; paintDownloadCounters(); });
-  });
-}
-[["retroBtn","retroCount"],["candyBtn","candyCount"],["blocksBtn","blocksCount"],["starBtn","starCount"],["pizzaBtn","pizzaCount"]].forEach(function(pair){
-  $(pair[0]).addEventListener("click", function(){
-    abacus("hit/bluebox-design-ro/" + DOWNLOAD_KEYS[pair[1]]).then(function(value){
-      downloadTotals[pair[1]] = value;
+  /* True totals come from GitHub's own download_count for each APK
+     asset. The old click counter lost most hits: navigating to the
+     APK cancelled its fetch before it reached Abacus, so cards showed
+     0 while GitHub already counted real downloads. Abacus stays as a
+     fallback if the GitHub API is unreachable. */
+  var TAGS = { retroCount: "retro-player-v0.1.5", candyCount: "candy-v0.7.2",
+               blocksCount: "blocks-v0.2.2", starCount: "star-guard-v0.4.0",
+               pizzaCount: "pizza-hero-v1.0.2" };
+  fetch("https://api.github.com/repos/stefankeresztesi-coder/bluebox-design/releases?per_page=30")
+    .then(function(res){ if (!res.ok) throw new Error("github " + res.status); return res.json(); })
+    .then(function(releases){
+      Object.keys(TAGS).forEach(function(id){
+        var rel = releases.filter(function(r){ return r.tag_name === TAGS[id]; })[0];
+        if (!rel) return;
+        var apk = (rel.assets || []).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
+        if (!apk || typeof apk.download_count !== "number") return;
+        downloadTotals[id] = apk.download_count;
+      });
       paintDownloadCounters();
-    }).catch(function(){ /* download proceeds regardless */ });
-  });
-});
-
+    })
+    .catch(function(){
+      Object.keys(DOWNLOAD_KEYS).forEach(function(id){
+        abacus("get/bluebox-design-ro/" + DOWNLOAD_KEYS[id])
+          .catch(function(){ return 0; })
+          .then(function(value){ downloadTotals[id] = value; paintDownloadCounters(); });
+      });
+    });
+}
 render();
 countVisit();
 loadDownloadCounters();
